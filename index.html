@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- QA Phase 6 Pinch-to-Zoom Accessibility (up to 5.0x) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Kākāpō's Advanced Biotechnology Journey</title>
+    <!-- Tailwind CSS & Tone.js CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Macron-Verified Typography: Lora (Serif Headings) + Inter (UI & Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* QA Phase 6 Mobile Hygiene & Base Viewport Lock */
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ecf7f2; /* Soft Pounamu / Aotearoa fern-mist */
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            color: #1e293b;
+        }
+
+        /* Macron-Safe Serif Headings (Locked to Lora native 700, zero faux-bold synthesis) */
+        h1, h2, h3, .font-serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+        }
+
+        /* Pounamu Fern-Mist Botanical Dot Grid */
+        .bio-grid {
+            background-color: #ecf7f2;
+            background-image: radial-gradient(rgba(16, 145, 108, 0.16) 2.5px, transparent 2.5px);
+            background-size: 38px 38px;
+            z-index: 0;
+        }
+
+        /* Character & Ambient Animations */
+        .animate-float { animation: float 3.2s ease-in-out infinite; transform-origin: bottom center; }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.03); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        .animate-celebrate { animation: celebrate 0.55s ease-in-out infinite; transform-origin: bottom center; }
+        @keyframes celebrate {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-16px) scale(1.06); }
+        }
+
+        .animate-pulse-glow { animation: pulse-glow 2.4s infinite alternate; }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.28); }
+            100% { box-shadow: 0 0 24px rgba(13, 148, 136, 0.58); }
+        }
+
+        /* Tactile Game Buttons */
+        .game-btn {
+            box-shadow: 0 5px 0px rgba(15, 23, 42, 0.16);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease, opacity 0.2s ease;
+            touch-action: pan-y;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(4px) !important;
+            box-shadow: 0 1px 0px rgba(15, 23, 42, 0.16) !important;
+        }
+        .level-locked {
+            filter: grayscale(100%) opacity(0.62);
+            pointer-events: none;
+        }
+
+        /* Gentle Diagnostic Shake on Misconception */
+        .error-shake { animation: shake 0.42s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-7px, 0, 0); }
+            40%, 60% { transform: translate3d(7px, 0, 0); }
+        }
+
+        /* Smooth Screen Transitions */
+        .screen-container {
+            transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.48s ease-in-out;
+        }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        /* Eco-Biotech Confetti Particles */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: pop 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 100;
+        }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.45) rotate(var(--rot)); opacity: 0; }
+        }
+
+        /* Star Progress Indicators */
+        .star-filled {
+            filter: grayscale(0%) opacity(1) drop-shadow(0 0 5px rgba(245, 158, 11, 0.65));
+            transform: scale(1.12);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .star-empty {
+            filter: grayscale(100%) opacity(0.35);
+            transform: scale(0.92);
+            transition: all 0.3s;
+        }
+
+        /* QA Phase 6 Mobile Vertical Scroll System */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100%;
+        }
+        .scroll-area * {
+            touch-action: pan-y;
+        }
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(16, 145, 108, 0.08); border-radius: 8px; }
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: rgba(16, 145, 108, 0.55);
+            border-radius: 8px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        /* Active Read-Aloud Emerald Halo */
+        .tts-active {
+            box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.42) !important;
+            border-color: #10b981 !important;
+            transition: all 0.25s ease-in-out;
+        }
+
+        /* Speech Bubble Pointer */
+        .speech-bubble { position: relative; }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 18px 18px 0;
+            border-style: solid;
+            border-color: #ffffff transparent transparent transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 22px 22px 0;
+            border-style: solid;
+            border-color: #99f6e4 transparent transparent transparent;
+            display: block;
+            width: 0;
+            z-index: 0;
+        }
+
+        /* Ambient Botanical & Biotech Tokens */
+        .bio-cloud {
+            position: absolute;
+            opacity: 0.36;
+            animation: drift linear infinite;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
+        }
+        @keyframes drift {
+            from { transform: translateX(-20vw) rotate(0deg); }
+            to { transform: translateX(120vw) rotate(16deg); }
+        }
+
+        .bio-sun {
+            position: absolute;
+            top: 7%;
+            right: 11%;
+            width: 108px;
+            height: 108px;
+            background: #fcd34d;
+            border-radius: 50%;
+            box-shadow: 0 0 70px #fde68a;
+            animation: pulse-sun 4.5s infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.72;
+        }
+        @keyframes pulse-sun {
+            0% { transform: scale(1); box-shadow: 0 0 45px #fbbf24; }
+            100% { transform: scale(1.06); box-shadow: 0 0 85px #fde68a; }
+        }
+
+        .fern-sway {
+            display: inline-block;
+            animation: sway 4.4s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+        }
+        @keyframes sway {
+            0% { transform: rotate(-2.5deg); }
+            100% { transform: rotate(2.5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pounamu Fern-Mist Botanical Background & Soft Hillside Silhouette -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden bio-grid" aria-hidden="true">
+        <div class="bio-sun"></div>
+        <div class="bio-cloud text-4xl sm:text-5xl font-mono font-bold text-emerald-700/60" style="top: 13%; animation-duration: 50s;">🧬 ATCG</div>
+        <div class="bio-cloud text-3xl sm:text-4xl font-mono font-bold text-teal-700/55" style="top: 34%; animation-duration: 64s; animation-delay: -22s;">🌿 [cell]</div>
+        <div class="bio-cloud text-4xl sm:text-5xl" style="top: 7%; animation-duration: 42s; animation-delay: -11s;">🦠</div>
+        <div class="bio-cloud text-3xl sm:text-4xl font-mono font-bold text-emerald-800/50" style="top: 58%; animation-duration: 56s; animation-delay: -30s;">🔬 &lt;eDNA&gt;</div>
+
+        <!-- Soft Aotearoa Botanical Hillside SVG Silhouette -->
+        <svg viewBox="0 0 1440 260" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-36 sm:h-48 opacity-45">
+            <path d="M0,180 C240,105 460,210 740,145 C1010,85 1230,175 1440,120 L1440,260 L0,260 Z" fill="#a7f3d0"/>
+            <path d="M0,210 C310,150 560,235 890,175 C1150,130 1300,195 1440,165 L1440,260 L0,260 Z" fill="#6ee7b7"/>
+        </svg>
+
+        <div class="absolute bottom-4 left-4 text-6xl sm:text-8xl fern-sway opacity-75">🌿</div>
+        <div class="absolute bottom-3 right-6 text-7xl sm:text-8xl fern-sway opacity-75" style="animation-delay: -2s;">🌲</div>
+    </div>
+
+    <!-- =========================================================
+         AOTEAROA NATIVE WILDLIFE SVG TEMPLATES
+         Refined Flagship Kākāpō SVG leads Hub, Level 1 & Finale
+         ========================================================= -->
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-2xl" role="img" aria-label="Kākāpō flagship parrot">
+            <path d="M46,98 L42,108 M46,98 L49,109 M74,98 L71,109 M74,98 L78,108" stroke="#6E735E" stroke-width="4" stroke-linecap="round"/>
+            <path d="M26,76 Q14,90 24,102 Q36,96 42,84 Z" fill="#3E5C2A"/>
+            <ellipse cx="60" cy="70" rx="34" ry="33" fill="#547A38"/>
+            <ellipse cx="62" cy="76" rx="22" ry="22" fill="#7CA352"/>
+            <path d="M48,68 Q53,73 58,68 M64,68 Q69,73 74,68 M54,80 Q60,85 66,80 M46,86 Q52,91 58,86 M66,86 Q72,91 78,86" fill="none" stroke="#3F5E29" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M31,56 C24,72 34,92 50,86 C45,74 44,62 39,54 Z" fill="#46682E"/>
+            <path d="M89,56 C96,72 86,92 70,86 C75,74 76,62 81,54 Z" fill="#46682E"/>
+            <circle cx="60" cy="40" r="24" fill="#638A42"/>
+            <ellipse cx="60" cy="42" rx="19" ry="15" fill="#B5CE7E"/>
+            <ellipse cx="51" cy="40" rx="9" ry="9" fill="#CDE09B"/>
+            <ellipse cx="69" cy="40" rx="9" ry="9" fill="#CDE09B"/>
+            <path d="M52,18 Q56,11 60,17 Q64,11 68,18" fill="none" stroke="#46682E" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="51" cy="39" r="3.8" fill="#1C1917"/>
+            <circle cx="69" cy="39" r="3.8" fill="#1C1917"/>
+            <circle cx="52.3" cy="37.6" r="1.3" fill="#FFFFFF"/>
+            <circle cx="70.3" cy="37.6" r="1.3" fill="#FFFFFF"/>
+            <path d="M54,43 Q60,39 66,43 Q64,53 60,56 Q56,53 54,43 Z" fill="#E3DAC3" stroke="#9C927B" stroke-width="1.4"/>
+            <path d="M53,46 L45,49 M53,49 L46,53 M67,46 L75,49 M67,49 L74,53" stroke="#4F6B35" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <template id="svg-kekeno"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-2xl" role="img" aria-label="Kekeno fur seal"><path d="M10,85 C30,95 70,95 80,70 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,85 Z" fill="#4a4441"/><path d="M40,70 C50,85 70,80 60,65 Z" fill="#302c2a"/><circle cx="65" cy="35" r="3.2" fill="#000"/><circle cx="66" cy="34" r="1" fill="#fff"/><circle cx="80" cy="32" r="4" fill="#1a1a1a"/><path d="M82,35 L95,40 M82,38 L93,45" stroke="#000" stroke-width="1.5" stroke-linecap="round"/></svg></template>
+    <template id="svg-kiwi"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-2xl" role="img" aria-label="Kiwi bird"><path d="M40,75 L40,90 M35,90 L45,90 M60,75 L60,90 M55,90 L65,90" stroke="#d97736" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="55" rx="35" ry="25" fill="#5c4033"/><circle cx="25" cy="45" r="15" fill="#5c4033"/><path d="M12,50 Q5,65 2,80" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="20" cy="42" r="2.8" fill="#000"/><circle cx="20.8" cy="41.2" r="0.9" fill="#fff"/></svg></template>
+    <template id="svg-huntaway"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-2xl" role="img" aria-label="Huntaway working dog"><path d="M30,90 L30,50 C30,30 50,30 60,35 C75,40 85,50 85,70 L85,90 Z" fill="#111111"/><path d="M60,65 C75,65 85,75 85,90 L60,90 Z" fill="#c47029"/><circle cx="55" cy="40" r="4" fill="#c47029"/><path d="M75,55 C85,55 85,65 85,70 C75,70 70,65 75,55 Z" fill="#c47029"/><path d="M35,35 C25,45 25,60 35,55 Z" fill="#111111"/><circle cx="85" cy="55" r="3" fill="#000"/><circle cx="65" cy="45" r="2.5" fill="#fff"/><circle cx="66" cy="45" r="1.5" fill="#000"/></svg></template>
+    <template id="svg-kea"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-2xl" role="img" aria-label="Kea alpine parrot"><path d="M40,80 L40,90 M55,80 L55,90" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M20,60 L5,85 L25,75 Z" fill="#4d5e3c"/><ellipse cx="45" cy="55" rx="25" ry="30" fill="#5e6b45"/><path d="M35,45 C50,45 65,70 45,80 Z" fill="#5e6b45"/><path d="M40,55 C55,55 60,70 45,75 Z" fill="#d95e16"/><circle cx="60" cy="35" r="18" fill="#5e6b45"/><path d="M75,30 C90,30 90,50 80,55 C85,45 80,40 75,40 Z" fill="#4a4a4a"/><circle cx="65" cy="32" r="2.5" fill="#000"/><circle cx="55" cy="40" r="4" fill="#d95e16" opacity="0.6"/></svg></template>
+    <template id="svg-whio"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-2xl" role="img" aria-label="Whio blue duck"><ellipse cx="50" cy="60" rx="35" ry="25" fill="#5A6B7C"/><circle cx="75" cy="40" r="15" fill="#5A6B7C"/><path d="M70,55 Q80,80 40,85 Z" fill="#8B4513"/><path d="M85,35 Q98,40 88,45 Z" fill="#E6DCC8"/><circle cx="78" cy="35" r="2.5" fill="#000"/></svg></template>
+    <template id="svg-tui"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-2xl" role="img" aria-label="Tūī bird"><path d="M30,80 Q50,90 65,70 Q75,40 60,30 Q40,30 30,50 Z" fill="#1A2B3C"/><circle cx="55" cy="60" r="6" fill="#FFF" filter="drop-shadow(0 2px 2px rgba(0,0,0,0.3))"/><circle cx="65" cy="35" r="2.2" fill="#000"/><path d="M68,32 Q85,35 68,40 Z" fill="#111"/></svg></template>
+    <template id="svg-ruru"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-2xl" role="img" aria-label="Ruru owl"><ellipse cx="50" cy="65" rx="30" ry="25" fill="#5C4033"/><circle cx="50" cy="35" r="22" fill="#4A3020"/><circle cx="40" cy="35" r="8" fill="#F4C430"/><circle cx="60" cy="35" r="8" fill="#F4C430"/><circle cx="40" cy="35" r="3" fill="#000"/><circle cx="60" cy="35" r="3" fill="#000"/><path d="M45,45 L55,45 L50,55 Z" fill="#111"/></svg></template>
+    <template id="svg-takahe"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-2xl" role="img" aria-label="Takahē bird"><ellipse cx="45" cy="60" rx="35" ry="30" fill="#204070"/><ellipse cx="70" cy="40" rx="15" ry="18" fill="#204070"/><path d="M80,30 Q95,45 80,55 Z" fill="#C03030"/><circle cx="75" cy="35" r="2.5" fill="#000"/><path d="M35,80 L35,95 M55,80 L55,95" stroke="#C03030" stroke-width="4"/></svg></template>
+    <template id="svg-piwakawaka"><svg viewBox="0 0 100 100" class="w-28 h-28 sm:w-36 sm:h-36 drop-shadow-2xl" role="img" aria-label="Pīwakawaka fantail"><path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/><path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/><ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/><path d="M75,45 L85,42 L78,50 Z" fill="#333"/><circle cx="65" cy="40" r="3" fill="#000"/><circle cx="66" cy="39" r="1" fill="#fff"/><path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/><path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#fff" stroke-width="2"/><path d="M50,70 L45,85 M55,70 L55,85" stroke="#333" stroke-width="2"/></svg></template>
+
+    <!-- Mobile-Optimized Top-Right Global Controls -->
+    <div class="absolute top-2.5 sm:top-4 right-2.5 sm:right-4 z-[60] flex items-center gap-1.5 sm:gap-3 pointer-events-auto">
+        <button id="btn-educator" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white rounded-full w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-lg" title="Educator Notes & Voice Studio" aria-label="Educator Notes and Voice Studio">💡</button>
+        <button id="btn-music" type="button" class="game-btn bg-teal-600 hover:bg-teal-500 text-white rounded-full w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-lg" title="Toggle Ambient Forest Music" aria-label="Toggle Ambient Forest Music">🎵</button>
+        <button id="btn-speech" type="button" class="game-btn bg-amber-500 hover:bg-amber-400 text-white rounded-full w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center text-lg sm:text-2xl border-2 sm:border-4 border-white shadow-lg" title="Read Aloud" aria-label="Read Aloud">🔊</button>
+    </div>
+
+    <!-- =========================================================
+         MAIN HUB SCREEN (Phase 1)
+         ========================================================= -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-16 sm:pt-20 pb-3 z-20 pointer-events-none">
+        <!-- Hero Banner Card -->
+        <div class="bg-white/95 px-4 py-4 sm:px-7 sm:py-5 rounded-3xl shadow-xl border-4 border-emerald-200 mb-3.5 text-center max-w-3xl w-[94%] z-10 shrink-0 relative overflow-hidden pointer-events-auto">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-400"></div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-5">
+                <div id="hub-mascot" class="shrink-0 animate-float transform scale-90 -my-2 sm:my-0"></div>
+                <div class="text-center sm:text-left">
+                    <div class="inline-flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300">Ages 10–12 · NZC L3–4</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 border border-teal-300">Core 50 Concepts</span>
+                    </div>
+                    <!-- pt-1.5 pb-0.5 prevents macron clipping on bg-clip-text -->
+                    <h1 class="font-serif-heading text-2xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-600 pt-1.5 pb-0.5">Kākāpō's Advanced Biotechnology Journey</h1>
+                    <p class="text-slate-600 text-sm sm:text-base font-semibold mt-0.5" id="hub-instruction">Kia ora, Junior Kaitiaki! Investigate real-world bioengineering challenges across Aotearoa.</p>
+                </div>
+            </div>
+
+            <!-- Hub Controls Row: Progress Pill, Hub Speed Toggle & QA Unlock All -->
+            <div class="mt-3 pt-3 border-t border-emerald-100 flex flex-wrap items-center justify-between gap-2">
+                <div id="hub-progress-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-bold text-emerald-800">
+                    <span>⭐</span>
+                    <span id="hub-progress-text">0 / 50 Inquiries</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btn-hub-speed" type="button" class="game-btn bg-teal-50 hover:bg-teal-100 text-teal-900 border-2 border-teal-300 rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5" title="Cycle Read-Aloud Speed">
+                        <span>🎙️</span>
+                        <span id="hub-speed-label">Voice: Normal (0.96×)</span>
+                    </button>
+                    <button id="btn-qa-unlock" type="button" class="game-btn bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 border-2 border-slate-300 hover:border-amber-300 rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5" title="Unlock all 10 levels for classroom preview or QA">
+                        <span id="qa-unlock-icon">🔓</span>
+                        <span id="qa-unlock-label">QA Unlock All</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scrollable Level Grid -->
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 relative z-10 w-full max-w-4xl px-4 overflow-y-auto scroll-area flex-1 min-h-0 pb-36 sm:pb-16 pointer-events-auto"></div>
+    </div>
+
+    <!-- =========================================================
+         LEVEL PLAY SCREEN (Phase 2 & Phase 6)
+         ========================================================= -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-20 sm:pt-24 pointer-events-none">
+        
+        <!-- QA Phase 6 Top-Left Back + Star Progress Bar (capped at max-w-[46%] sm:max-w-[50%]) -->
+        <div class="absolute top-2.5 sm:top-4 left-2.5 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 pointer-events-auto max-w-[46%] sm:max-w-[50%]">
+            <button id="btn-back" type="button" class="game-btn bg-rose-500 hover:bg-rose-400 text-white rounded-full px-3.5 py-1.5 sm:px-5 sm:py-2.5 font-extrabold text-xs sm:text-lg border-2 sm:border-4 border-white whitespace-nowrap shadow-lg">⬅️ Map</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2 sm:px-3.5 py-1 sm:py-1.5 flex items-center gap-0.5 sm:gap-1 shadow-md border-2 border-emerald-200 min-h-[28px] sm:min-h-[40px]" aria-label="Inquiry progress"></div>
+        </div>
+
+        <!-- Scrollable Level Play Area -->
+        <div class="relative flex-1 min-h-0 flex flex-col items-center justify-start px-3 sm:px-8 pt-3 sm:pt-4 overflow-y-auto scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-3xl mx-auto">
+                <!-- Stage & Inquiry Metadata Row -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-2.5">
+                    <span id="level-stage-pill" class="px-3 py-1 rounded-full border-2 text-xs sm:text-sm font-extrabold uppercase tracking-wide shadow-sm"></span>
+                    <span id="level-inquiry-pill" class="px-3 py-1 rounded-full bg-white/95 border-2 border-emerald-200 text-xs sm:text-sm font-bold text-slate-700 shadow-sm"></span>
+                </div>
+
+                <!-- Speech Bubble Scenario Prompt (Clickable & Keyboard Accessible Enter/Space) -->
+                <div id="instruction-box" role="button" tabindex="0" class="speech-bubble bg-white p-4 sm:p-6 rounded-3xl shadow-xl border-4 border-teal-200 text-center w-full mb-7 sm:mb-8 transition-all duration-300 z-20 cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-300" title="Tap or press Enter to hear scenario read aloud">
+                    <p id="level-instruction" class="text-base sm:text-2xl font-bold text-slate-800 leading-relaxed"></p>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500">
+                        <span class="inline-flex items-center gap-1 text-teal-700"><span>🔊</span> Tap card to listen</span>
+                        <button id="btn-level-speed" type="button" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs transition-colors" title="Cycle reading speed">Voice: Normal (0.96×)</button>
+                    </div>
+                </div>
+
+                <!-- Character + Visual Emblem & Tag Pill Row -->
+                <div class="flex items-center justify-center gap-4 sm:gap-8 mb-5">
+                    <div id="level-character" class="z-10 transform scale-95 sm:scale-105 origin-bottom filter drop-shadow-xl"></div>
+                    <div id="level-visual" class="bg-white/95 px-4 py-3 sm:px-6 sm:py-4 rounded-3xl shadow-lg border-4 border-emerald-100 text-center flex flex-col items-center justify-center min-w-[104px] sm:min-w-[136px] transition-transform duration-200 animate-pulse-glow">
+                        <div id="level-visual-emoji" class="text-5xl sm:text-6xl leading-none mb-1.5"></div>
+                        <span id="level-visual-tag" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider whitespace-nowrap"></span>
+                    </div>
+                </div>
+
+                <!-- Germane Load Feedback Banner (Diagnostic Field Clue / Schema Takeaway) -->
+                <div id="feedback-banner" class="hidden w-full max-w-2xl mb-4 p-4 rounded-2xl border-4 shadow-md text-left transition-all duration-300">
+                    <div class="flex items-start gap-3">
+                        <span id="feedback-icon" class="text-2xl shrink-0 mt-0.5">🧭</span>
+                        <div class="flex-1 min-w-0">
+                            <div id="feedback-label" class="text-xs font-extrabold uppercase tracking-wider mb-1"></div>
+                            <p id="feedback-text" class="text-sm sm:text-base font-semibold leading-snug"></p>
+                        </div>
+                    </div>
+                    <!-- Explicit Next Inquiry / Complete Level Action Bar (appears only when solved) -->
+                    <div id="next-action-wrap" class="hidden mt-3.5 pt-3 border-t border-emerald-200/80 flex justify-end">
+                        <button id="btn-next-inquiry" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base px-5 py-2.5 rounded-full border-2 border-white shadow-md flex items-center gap-2"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tactile Pastel Option Cards (A / B / C Badges + Individual Listen Buttons) -->
+            <div id="level-options" class="flex flex-col w-full max-w-2xl gap-3.5 sm:gap-4 shrink-0 px-1"></div>
+
+            <!-- QA Phase 6 Explicit Bottom Scroll Cushion (45svh) -->
+            <div class="w-full h-[45svh] shrink-0 pointer-events-none" aria-hidden="true"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         LEVEL SUCCESS MODAL (Phase 5)
+         ========================================================= -->
+    <div id="modal-success" class="absolute inset-0 bg-slate-900/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl border-8 border-emerald-400 text-center max-w-md w-full transform transition-transform scale-90" id="success-box">
+            <div class="text-6xl mb-3 animate-bounce">🌿⭐🌿</div>
+            <h2 class="font-serif-heading text-2xl sm:text-3xl text-emerald-700 mb-3 pt-1 pb-0.5" id="success-title">Ka pai! Level 1 Complete!</h2>
+            <p class="text-sm sm:text-base font-semibold text-slate-700 mb-6 leading-relaxed" id="success-msg"></p>
+            <div class="flex flex-col gap-3">
+                <button id="btn-next-level" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base sm:text-lg py-3.5 px-6 rounded-full border-4 border-white w-full shadow-lg">Next Level ➡️</button>
+                <button id="btn-success-map" type="button" class="game-btn bg-teal-50 hover:bg-teal-100 text-teal-900 font-extrabold text-sm sm:text-base py-3 px-6 rounded-full border-2 border-teal-300 w-full">Journey Map</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         FINALE MODAL (Flagship Kākāpō Celebration + Classroom Reset)
+         ========================================================= -->
+    <div id="modal-finale" class="absolute inset-0 bg-slate-900/75 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-2xl border-8 border-teal-500 text-center max-w-lg w-full transform transition-transform scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 bio-grid opacity-30 pointer-events-none"></div>
+            <div id="finale-mascot" class="flex justify-center mb-2 animate-celebrate relative z-10"></div>
+            <h2 class="font-serif-heading text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-teal-700 to-emerald-600 mb-3 pt-1.5 pb-0.5 relative z-10">Tino pai rawa atu!</h2>
+            <p class="text-sm sm:text-base font-semibold text-slate-700 mb-6 leading-relaxed relative z-10">You completed all 50 inquiries in Kākāpō's Advanced Biotechnology Journey! As a Junior Kaitiaki, you are ready to apply science with curiosity, bioethics, and Kaitiakitanga for Aotearoa and Papatūānuku.</p>
+            <div class="flex flex-col gap-3 relative z-10">
+                <button id="btn-explore-again" type="button" class="game-btn bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-base sm:text-lg py-3.5 px-6 rounded-full border-4 border-white w-full shadow-lg">Explore Map Again</button>
+                <button id="btn-reset-progress" type="button" class="game-btn bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold text-sm sm:text-base py-3 px-6 rounded-full border-2 border-amber-300 w-full">Reset Progress for New Learner</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         EDUCATOR NOTES & VOICE STUDIO MODAL (Phase 1 & Phase 3)
+         ========================================================= -->
+    <div id="modal-educator" class="absolute inset-0 bg-slate-900/65 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-3 sm:p-4">
+        <div class="bg-white p-5 sm:p-7 rounded-3xl shadow-2xl border-8 border-emerald-500 max-w-2xl w-full transform transition-transform scale-90 max-h-[90vh] overflow-y-auto scroll-area relative" id="educator-box">
+            <!-- Top-right Close Button -->
+            <button id="btn-close-educator-x" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold flex items-center justify-center text-lg transition-colors" aria-label="Close Educator Notes">✕</button>
+
+            <h2 class="font-serif-heading text-2xl sm:text-3xl text-emerald-800 mb-3 text-center pr-8 pt-1 pb-0.5">Educator Notes &amp; Voice Studio</h2>
+
+            <!-- Single-Voice Audio Controls -->
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 mb-5 space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <h3 class="font-serif-heading text-lg text-emerald-900">Preferred Read-Aloud Voice</h3>
+                    <button id="btn-test-voice" type="button" class="game-btn bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full border-2 border-white shadow">🔊 Test Read-Aloud Sample</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="voice-selector" class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1">Single Continuous English Voice</label>
+                        <select id="voice-selector" class="w-full rounded-xl border-2 border-emerald-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-teal-500"></select>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1">Age 10–12 Reading Cadence</span>
+                        <div class="grid grid-cols-3 gap-1.5" id="educator-pace-group">
+                            <button type="button" data-pace="steady" class="pace-choice px-2 py-2 rounded-xl border-2 text-xs font-bold transition-colors">Steady<br>0.84×</button>
+                            <button type="button" data-pace="normal" class="pace-choice px-2 py-2 rounded-xl border-2 text-xs font-bold transition-colors">Normal<br>0.96×</button>
+                            <button type="button" data-pace="brisk" class="pace-choice px-2 py-2 rounded-xl border-2 text-xs font-bold transition-colors">Brisk<br>1.08×</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-emerald-950/80 leading-relaxed">
+                    <strong>Respectful Single-Voice Te Reo Audio:</strong> Authentic macron-audited Te Reo Māori kupu remain visible on screen for cultural literacy, while the audio engine translates kupu smoothly into English inside a single continuous voice—keeping <strong>Kākāpō</strong> accent-tuned without mid-sentence voice splicing.
+                </p>
+            </div>
+
+            <!-- Pedagogical Framework & Peer-Reviewed Citations -->
+            <div class="text-slate-700 space-y-3.5 mb-6 text-sm leading-relaxed">
+                <p>
+                    <strong>Target Level:</strong> Ages 10–12 (New Zealand Curriculum Levels 3–4 / Years 6–8). This Core 50 journey scaffolds 50 biotechnology and bioengineering inquiries across 10 experiential stages grounded in <strong>Sweller's Cognitive Load Theory (CLT)</strong>.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Managing Intrinsic Load:</strong> Element interactivity progresses cleanly from foundational concepts (<em>Seed</em>, Levels 1–2) → cause-and-effect processes (<em>Sprout</em>, Levels 3–6) → multi-variable sustainability &amp; conservation trade-offs (<em>Stem</em>, Levels 7–9) → bioethical leadership (<em>Bloom</em>, Level 10).</li>
+                    <li><strong>Optimising Germane Load:</strong> Plausible real-world misconceptions replace absurd distractors. Wrong answers trigger a tailored <em>Diagnostic Field Clue</em>; correct answers reinforce conceptual transfer with an explicit <em>Schema Takeaway</em> and learner-paced progression.</li>
+                    <li><strong>Minimising Extraneous Load &amp; Modality Effect:</strong> Calm botanical design, single-column A/B/C option cards, and individual listen buttons offload reading strain to the auditory channel.</li>
+                </ul>
+
+                <div class="bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-3.5 text-xs sm:text-sm space-y-2">
+                    <h3 class="font-serif-heading text-base text-amber-900">Peer-Reviewed CLT References</h3>
+                    <ol class="list-decimal pl-5 space-y-2 text-slate-700">
+                        <li>
+                            Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). <em>Cognitive Architecture and Instructional Design: 20 Years Later.</em> Educational Psychology Review, 31(2), 261–292.
+                            <a href="https://doi.org/10.1007/s10648-019-09465-5" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline hover:text-teal-900 break-all">https://doi.org/10.1007/s10648-019-09465-5</a>
+                        </li>
+                        <li>
+                            Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998). <em>Cognitive Architecture and Instructional Design.</em> Educational Psychology Review, 10(3), 251–296.
+                            <a href="https://doi.org/10.1023/A:1022193728205" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline hover:text-teal-900 break-all">https://doi.org/10.1023/A:1022193728205</a>
+                        </li>
+                        <li>
+                            Sweller, J. (1988). <em>Cognitive Load During Problem Solving: Effects on Learning.</em> Cognitive Science, 12(2), 257–285.
+                            <a href="https://doi.org/10.1207/s15516709cog1202_4" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline hover:text-teal-900 break-all">https://doi.org/10.1207/s15516709cog1202_4</a>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <button id="btn-close-educator" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base sm:text-lg py-3 px-6 rounded-full border-4 border-white w-full text-center shadow-lg">Return to Journey</button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           APPLICATION STATE (Version 2.1 — Core 50 Biotechnology)
+           ========================================================= */
+        const GameState = {
+            unlockedLevel: 1,
+            qaUnlockAll: false,
+            completedQuestions: new Set(), // Keys: "levelId-qIdx" for accurate 0 / 50 Inquiries tracking
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            questionSolved: false,
+            activeTimeouts: []
+        };
+
+        function clearPendingTimeouts() {
+            while (GameState.activeTimeouts.length > 0) {
+                clearTimeout(GameState.activeTimeouts.pop());
+            }
+        }
+
+        function scheduleTimeout(fn, delay) {
+            const id = setTimeout(fn, delay);
+            GameState.activeTimeouts.push(id);
+            return id;
+        }
+
+        function getLevelSolvedCount(levelId) {
+            let count = 0;
+            for (let i = 0; i < 5; i++) {
+                if (GameState.completedQuestions.has(`${levelId}-${i}`)) count++;
+            }
+            return count;
+        }
+
+        /* =========================================================
+           PROCEDURAL AUDIO ENGINE (Phase 4 — Tone.js + try/catch)
+           - Independent tactile SFX (plays even when ambient music OFF)
+           - Calm 84 BPM Aotearoa pentatonic forest loop
+           ========================================================= */
+        const SoundManager = {
+            isMusicPlaying: false,
+            initialized: false,
+            bgMusic: null,
+            bgPart: null,
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            init() {
+                if (this.initialized) return;
+                try {
+                    if (typeof Tone === 'undefined') return;
+
+                    // Subtle marimba-style click
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.004, decay: 0.07, sustain: 0, release: 0.06 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -16;
+
+                    // Harmonic Pounamu success chord
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.015, decay: 0.28, sustain: 0.14, release: 0.9 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -13;
+
+                    // Gentle low wooden nudge for misconceptions
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.05,
+                        octaves: 1.8,
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.006, decay: 0.16, sustain: 0, release: 0.14 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -15;
+
+                    // Calm Aotearoa pentatonic forest synth (84 BPM, 4-measure seamless loop)
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.14, decay: 0.28, sustain: 0.22, release: 1.1 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -23;
+
+                    const pentatonicLoop = [
+                        { time: '0:0:0', note: 'C4', dur: '4n' }, { time: '0:1:2', note: 'E4', dur: '8n' },
+                        { time: '0:2:0', note: 'G4', dur: '4n' }, { time: '0:3:0', note: 'A4', dur: '4n' },
+                        { time: '1:0:0', note: 'G4', dur: '2n' }, { time: '1:2:0', note: 'E4', dur: '4n' },
+                        { time: '1:3:0', note: 'D4', dur: '4n' },
+                        { time: '2:0:0', note: 'C4', dur: '4n' }, { time: '2:1:2', note: 'D4', dur: '8n' },
+                        { time: '2:2:0', note: 'E4', dur: '4n' }, { time: '2:3:0', note: 'G4', dur: '4n' },
+                        { time: '3:0:0', note: 'A4', dur: '4n' }, { time: '3:1:0', note: 'G4', dur: '4n' },
+                        { time: '3:2:0', note: 'E4', dur: '2n' }
+                    ];
+
+                    this.bgPart = new Tone.Part((time, value) => {
+                        try {
+                            if (this.bgMusic) {
+                                this.bgMusic.triggerAttackRelease(value.note, value.dur, time);
+                            }
+                        } catch (_) { /* ignore transport edge cases */ }
+                    }, pentatonicLoop);
+                    this.bgPart.loop = true;
+                    this.bgPart.loopEnd = '4m';
+                    this.bgPart.start(0);
+
+                    Tone.Transport.bpm.value = 84;
+                    this.initialized = true;
+                } catch (_) {
+                    this.initialized = false;
+                }
+            },
+
+            async ensureAudioReady() {
+                try {
+                    if (typeof Tone === 'undefined') return false;
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    if (!this.initialized) this.init();
+                    return this.initialized && Tone.context && Tone.context.state === 'running';
+                } catch (_) {
+                    return false;
+                }
+            },
+
+            async playClick() {
+                try {
+                    const ready = await this.ensureAudioReady();
+                    if (ready && this.uiSynth) {
+                        this.uiSynth.triggerAttackRelease('G5', '32n');
+                    }
+                } catch (_) { /* safe fallback */ }
+            },
+
+            async playSuccess() {
+                try {
+                    const ready = await this.ensureAudioReady();
+                    if (ready && this.fxSynth) {
+                        const now = Tone.now();
+                        this.fxSynth.triggerAttackRelease(['C4', 'E4', 'G4'], '8n', now);
+                        this.fxSynth.triggerAttackRelease(['E4', 'G4', 'C5'], '4n', now + 0.14);
+                    }
+                } catch (_) { /* safe fallback */ }
+            },
+
+            async playError() {
+                try {
+                    const ready = await this.ensureAudioReady();
+                    if (ready && this.errorSynth) {
+                        this.errorSynth.triggerAttackRelease('G2', '8n');
+                    }
+                } catch (_) { /* safe fallback */ }
+            },
+
+            async toggleMusic() {
+                try {
+                    const ready = await this.ensureAudioReady();
+                    if (!ready) return;
+                    const btn = document.getElementById('btn-music');
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        btn.textContent = '🎵';
+                        btn.classList.remove('bg-emerald-500', 'ring-4', 'ring-emerald-200');
+                        btn.classList.add('bg-teal-600');
+                        this.isMusicPlaying = false;
+                    } else {
+                        Tone.Transport.start();
+                        btn.textContent = '🎶';
+                        btn.classList.remove('bg-teal-600');
+                        btn.classList.add('bg-emerald-500', 'ring-4', 'ring-emerald-200');
+                        this.isMusicPlaying = true;
+                    }
+                } catch (_) { /* safe fallback on autoplay restriction */ }
+            }
+        };
+
+        /* =========================================================
+           RESPECTFUL SINGLE-VOICE ENGLISH SPEECH ENGINE (Phase 3)
+           - Authentic macron-verified Te Reo Māori on screen
+           - Longest-key-first English audio translation (zero doubled words)
+           - Accent-tuned Kākāpō preserved (non-rhotic NZ/AU/GB vs US)
+           - NZ -> AU -> GB -> US female voice prioritisation
+           ========================================================= */
+        const SpeechEngine = {
+            selectedVoice: null,
+            availableEnglishVoices: [],
+            pacePresets: {
+                steady: { label: 'Steady', rate: 0.84 },
+                normal: { label: 'Normal', rate: 0.96 },
+                brisk: { label: 'Brisk', rate: 1.08 }
+            },
+            currentPaceKey: 'normal',
+
+            // Multi-word phrases & single kupu audited against all 50 Biotech inquiries
+            englishSpokenMap: {
+                'Tino pai rawa atu': 'Outstanding work',
+                'Te Mana o te Wai': 'the Health of the Water principle',
+                'Mātauranga Māori': 'traditional Indigenous New Zealand knowledge',
+                'Mānuka antimicrobial': 'native tea tree antimicrobial',
+                'Mānuka honey': 'native tea tree honey',
+                'Kauri dieback': 'giant native pine dieback',
+                'Junior Kaitiaki of': 'Junior Guardians of',
+                'Junior Kaitiaki': 'Junior Guardian',
+                'compassionate Kaitiaki': 'compassionate guardians',
+                'native Tōtara tree': 'native cedar tree',
+                'Native Kōkopu': 'native forest fish',
+                'school kura': 'school',
+                'alpine Kea': 'alpine parrot',
+                'Pīwakawaka': 'New Zealand fantail',
+                'Kaitiakitanga': 'environmental guardianship',
+                'Manaakitanga': 'warm hospitality and care',
+                'Papatūānuku': 'Earth Mother',
+                'Aotearoa': 'New Zealand',
+                'Kaitiaki': 'Guardian',
+                'Kia ora': 'Hello',
+                'Ka pai': 'Well done',
+                'Mānuka': 'native tea tree',
+                'Kawakawa': 'native pepper tree',
+                'Harakeke': 'New Zealand flax',
+                'Pounamu': 'greenstone',
+                'ngahere': 'native forest',
+                'Kōkopu': 'native forest fish',
+                'Kōura': 'freshwater crayfish',
+                'Pāua': 'native abalone',
+                'Tōtara': 'native cedar tree',
+                'Takahē': 'rare alpine bird',
+                'Kekeno': 'New Zealand fur seal',
+                'Rongoā': 'traditional herbal medicine',
+                'taonga': 'treasured native species',
+                'Kauri': 'giant native pine',
+                'moana': 'ocean',
+                'kura': 'school',
+                'Whio': 'native blue duck',
+                'Ruru': 'morepork owl',
+                'Tūī': 'native honeyeater',
+                'Kea': 'alpine parrot',
+                'Māori': 'Indigenous New Zealand'
+            },
+
+            sortedMapEntries: [],
+
+            init() {
+                this.sortedMapEntries = Object.entries(this.englishSpokenMap).sort(
+                    (a, b) => b[0].length - a[0].length
+                );
+                this.loadVoices();
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.onvoiceschanged = () => this.loadVoices();
+                }
+                this.updatePaceUI();
+            },
+
+            scoreVoice(voice) {
+                const lang = (voice.lang || '').toLowerCase();
+                const name = (voice.name || '').toLowerCase();
+                let score = 0;
+
+                if (lang.startsWith('en-nz')) score += 100;
+                else if (lang.startsWith('en-au')) score += 80;
+                else if (lang.startsWith('en-gb')) score += 65;
+                else if (lang.startsWith('en-us')) score += 45;
+                else if (lang.startsWith('en')) score += 20;
+
+                const preferredFemaleNames = [
+                    'molly', 'aria', 'natasha', 'sonia', 'libby',
+                    'karen', 'catherine', 'hazel', 'samantha', 'female',
+                    'victoria', 'serena', 'martha', 'tessa', 'zira'
+                ];
+                if (preferredFemaleNames.some((n) => name.includes(n))) score += 35;
+
+                if (name.includes('natural') || name.includes('neural') || name.includes('google')) score += 12;
+
+                const maleHints = ['david', 'mark', 'george', 'daniel', 'james', 'ryan', 'william', 'mitchell', 'male'];
+                if (maleHints.some((n) => name.includes(n))) score -= 25;
+
+                return score;
+            },
+
+            loadVoices() {
+                if (!('speechSynthesis' in window)) return;
+                const allVoices = window.speechSynthesis.getVoices() || [];
+                const englishVoices = allVoices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+                englishVoices.sort((a, b) => this.scoreVoice(b) - this.scoreVoice(a));
+                this.availableEnglishVoices = englishVoices;
+
+                if (!this.selectedVoice || !englishVoices.some((v) => v.voiceURI === this.selectedVoice.voiceURI)) {
+                    this.selectedVoice = englishVoices[0] || allVoices[0] || null;
+                }
+                this.populateVoiceDropdown();
+            },
+
+            populateVoiceDropdown() {
+                const select = document.getElementById('voice-selector');
+                if (!select) return;
+
+                select.innerHTML = '';
+                if (this.availableEnglishVoices.length === 0) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Default System English Voice';
+                    select.appendChild(opt);
+                    return;
+                }
+
+                this.availableEnglishVoices.forEach((voice) => {
+                    const opt = document.createElement('option');
+                    opt.value = voice.voiceURI;
+                    opt.textContent = `${voice.name} (${voice.lang})`;
+                    if (this.selectedVoice && voice.voiceURI === this.selectedVoice.voiceURI) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+            },
+
+            setVoiceByURI(uri) {
+                const match = this.availableEnglishVoices.find((v) => v.voiceURI === uri);
+                if (match) this.selectedVoice = match;
+            },
+
+            isNonRhoticVoice(voice) {
+                if (!voice) return true;
+                const lang = (voice.lang || '').toLowerCase();
+                const name = (voice.name || '').toLowerCase();
+                if (lang.startsWith('en-nz') || lang.startsWith('en-au') || lang.startsWith('en-gb')) return true;
+                if (name.includes('uk') || name.includes('british') || name.includes('australian') || name.includes('new zealand')) return true;
+                return false;
+            },
+
+            escapeRegExp(str) {
+                return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            },
+
+            sanitizeForSpeech(text) {
+                if (!text) return '';
+                let safe = String(text);
+
+                // 1. Unicode-safe emoji & variation selector stripping
+                safe = safe.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '');
+
+                // 2. Flagship Exception: Accent-tune Kākāpō cleanly (NZ/AU/GB vs US)
+                const kakapoSpoken = this.isNonRhoticVoice(this.selectedVoice) ? 'Kaarkaarpaw' : 'Kaahkaahpoh';
+                safe = safe.replace(/Kākāpō('s|’s)?/gi, (_, poss) => kakapoSpoken + (poss ? "'s" : ''));
+
+                // 3. Longest-key-first Te Reo Māori -> smooth English mapping
+                for (const [kupu, english] of this.sortedMapEntries) {
+                    const escaped = this.escapeRegExp(kupu);
+                    const pattern = new RegExp(`(?<![\\p{L}])${escaped}(?![\\p{L}])`, 'giu');
+                    safe = safe.replace(pattern, english);
+                }
+
+                // 4. Biotechnology acronym & symbol pronunciation clarity
+                safe = safe.replace(/\beDNA\b/g, 'environmental D N A');
+                safe = safe.replace(/\bDNA\b/g, 'D N A');
+                safe = safe.replace(/\bRNA\b/g, 'R N A');
+                safe = safe.replace(/\bCRISPR\b/g, 'Crisper');
+                safe = safe.replace(/\bPHA\b/g, 'P H A');
+                safe = safe.replace(/\bpH\b/g, 'P H');
+                safe = safe.replace(/\bLED\b/g, 'L E D');
+                safe = safe.replace(/\bNZC\b/g, 'New Zealand Curriculum');
+                safe = safe.replace(/\b3D\b/g, '3 D');
+
+                // 5. Post-substitution English duplicate & article cleanup
+                safe = safe.replace(/\b(the|native|school)\s+\1\b/gi, '$1');
+                safe = safe.replace(/\b(New Zealand)\s+\1\b/gi, '$1');
+                safe = safe.replace(/\ba\s+fur seals\b/gi, 'a fur seal');
+                safe = safe.replace(/\b([Aa])\s+([aeiouAEIOU][a-zA-Z]*)/g, (m, art, next) => {
+                    if (/^(uni|use|eur|one)/i.test(next)) return `${art} ${next}`;
+                    return `${art === 'A' ? 'An' : 'an'} ${next}`;
+                });
+                safe = safe.replace(/\b([Aa]n)\s+([bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ][a-zA-Z]*)/g, (m, art, next) => {
+                    if (/^(hour|honest|heir|herb|L\b|M\b|N\b|S\b|F\b|R\b|X\b)/i.test(next)) return m;
+                    return `${art.charAt(0) === 'A' ? 'A' : 'a'} ${next}`;
+                });
+
+                return safe.replace(/\s+/g, ' ').trim();
+            },
+
+            setPace(paceKey) {
+                if (!this.pacePresets[paceKey]) return;
+                this.currentPaceKey = paceKey;
+                this.updatePaceUI();
+            },
+
+            cyclePace() {
+                const order = ['normal', 'brisk', 'steady'];
+                const nextIdx = (order.indexOf(this.currentPaceKey) + 1) % order.length;
+                this.setPace(order[nextIdx]);
+            },
+
+            updatePaceUI() {
+                const preset = this.pacePresets[this.currentPaceKey];
+                const formatted = `Voice: ${preset.label} (${preset.rate.toFixed(2)}×)`;
+
+                const hubLabel = document.getElementById('hub-speed-label');
+                if (hubLabel) hubLabel.textContent = formatted;
+
+                const levelBtn = document.getElementById('btn-level-speed');
+                if (levelBtn) levelBtn.textContent = formatted;
+
+                document.querySelectorAll('.pace-choice').forEach((btn) => {
+                    const isActive = btn.dataset.pace === this.currentPaceKey;
+                    btn.className = `pace-choice px-2 py-2 rounded-xl border-2 text-xs font-bold transition-colors ${
+                        isActive
+                            ? 'bg-teal-600 text-white border-teal-700 shadow-sm'
+                            : 'bg-white text-slate-700 border-emerald-200 hover:bg-emerald-100'
+                    }`;
+                });
+            },
+
+            stop() {
+                try {
+                    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                } catch (_) { /* ignore */ }
+                document.querySelectorAll('.tts-active').forEach((el) => el.classList.remove('tts-active'));
+            },
+
+            speak(text, highlightEl = null) {
+                try {
+                    if (!('speechSynthesis' in window)) return;
+                    this.stop();
+
+                    const cleaned = this.sanitizeForSpeech(text);
+                    if (!cleaned) return;
+
+                    const utterance = new SpeechSynthesisUtterance(cleaned);
+                    if (this.selectedVoice) utterance.voice = this.selectedVoice;
+                    utterance.rate = this.pacePresets[this.currentPaceKey].rate;
+                    utterance.pitch = 1.02;
+
+                    if (highlightEl) {
+                        utterance.onstart = () => highlightEl.classList.add('tts-active');
+                        utterance.onend = () => highlightEl.classList.remove('tts-active');
+                        utterance.onerror = () => highlightEl.classList.remove('tts-active');
+                    }
+
+                    window.speechSynthesis.speak(utterance);
+                } catch (_) { /* fail gracefully */ }
+            }
+        };
+
+        /* =========================================================
+           CORE 50 BIOTECHNOLOGY INQUIRIES (AGES 10–12 / NZC L3–4)
+           10 Levels × 5 Scenarios | Intrinsic -> Germane CLT Progression
+           ========================================================= */
+        const levelsData = [
+            {
+                id: 1,
+                stage: 'Seed',
+                title: '1. Seed: Cells & Genomes',
+                icon: '🌱',
+                subject: 'Biology Foundations',
+                characterId: 'svg-kakapo',
+                levelSummary: 'You explored biology, living cells, DNA blueprints, inherited traits, and how biotechnology partners with living systems.',
+                questions: [
+                    {
+                        instruction: 'As a Junior Kaitiaki studying a forest sanctuary in Aotearoa, you observe ferns, fungi, and Kākāpō. What branch of science studies all living organisms and how they survive?',
+                        visualEmoji: '🔬',
+                        visualTag: 'Life Science',
+                        options: [
+                            'Biology — the scientific study of living organisms and life processes',
+                            'Geology — the study of rocks, tectonic plates, and landforms',
+                            'Meteorology — the study of atmospheric weather patterns and storms'
+                        ],
+                        correctAnswer: 'Biology — the scientific study of living organisms and life processes',
+                        hint: 'Field Clue: Look closely at what ferns, fungi, and Kākāpō have in common—they all grow, reproduce, and respond to their environment.',
+                        successMsg: 'Ka pai! Biology investigates living organisms, from microscopic bacteria to Aotearoa’s native birds and forests.'
+                    },
+                    {
+                        instruction: 'Under a microscope, a thin slice of Harakeke leaf and a drop of pond water reveal tiny enclosed compartments carrying out life functions. What are these basic building blocks?',
+                        visualEmoji: '🧫',
+                        visualTag: 'Living Cells',
+                        options: [
+                            'Cells — the smallest living units that make up all organisms',
+                            'Minerals — non-living crystals dissolved inside freshwater streams',
+                            'Atoms — single chemical elements that cannot grow or reproduce alone'
+                        ],
+                        correctAnswer: 'Cells — the smallest living units that make up all organisms',
+                        hint: 'Field Clue: Atoms build both rocks and water, but we are looking for the smallest structural unit that is actually alive.',
+                        successMsg: 'Spot on! Every plant, animal, fungus, and microbe is built from one or more living cells.'
+                    },
+                    {
+                        instruction: 'Inside each Kākāpō cell sits a coiled molecule storing coded chemical instructions for building feathers, muscles, and enzymes. What is this hereditary instruction manual called?',
+                        visualEmoji: '🧬',
+                        visualTag: 'DNA Blueprint',
+                        options: [
+                            'DNA — the genetic blueprint passed from parents to offspring',
+                            'Chlorophyll — the green pigment plants use to capture sunlight',
+                            'Oxygen — the gas cells breathe in to release chemical energy'
+                        ],
+                        correctAnswer: 'DNA — the genetic blueprint passed from parents to offspring',
+                        hint: 'Field Clue: Think about the long spiral molecule inside cells that acts like a coded recipe book for every body part.',
+                        successMsg: 'Excellent! DNA stores the coded genetic instructions that guide how an organism develops and functions.'
+                    },
+                    {
+                        instruction: 'Two Kākāpō chicks hatch with mottled moss-green plumage that blends into the ngahere floor. How do their growing cells know which feather pigments and patterns to produce?',
+                        visualEmoji: '🪶',
+                        visualTag: 'Inherited Traits',
+                        options: [
+                            'Their cells read inherited gene sequences written in their DNA',
+                            'Their feathers automatically absorb green colour from forest moss',
+                            'Their parents paint pigments onto the chicks’ skin before hatching'
+                        ],
+                        correctAnswer: 'Their cells read inherited gene sequences written in their DNA',
+                        hint: 'Field Clue: Camouflage traits are passed down biologically before a chick even touches the forest floor.',
+                        successMsg: 'Ka pai! Inherited DNA genes direct cells to make specific proteins and pigments that shape traits like camouflage.'
+                    },
+                    {
+                        instruction: 'Scientists across Aotearoa partner with living cells, microbes, and genetic tools to create medicines, cleaner materials, and conservation diagnostics. What is this applied field called?',
+                        visualEmoji: '⚗️',
+                        visualTag: 'Biotechnology',
+                        options: [
+                            'Biotechnology — applying living systems and biological processes to solve problems',
+                            'Astronomy — observing distant galaxies, planets, and deep-space radiation',
+                            'Archaeology — excavating ancient human tools buried in soil layers'
+                        ],
+                        correctAnswer: 'Biotechnology — applying living systems and biological processes to solve problems',
+                        hint: 'Field Clue: Combine the word "bio" meaning life with "technology" meaning practical tools that solve real-world challenges.',
+                        successMsg: 'Well done! Biotechnology harnesses living organisms and biological processes to build helpful solutions for health and nature.'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                stage: 'Seed',
+                title: '2. Seed: Microbes & Bio-Tools',
+                icon: '🦠',
+                subject: 'Microscopic Helpers',
+                characterId: 'svg-kekeno',
+                levelSummary: 'You investigated bioengineering projects, beneficial microbes, microscopy, scientific careers, and sterile laboratory conditions.',
+                questions: [
+                    {
+                        instruction: 'While structural engineers design bridges from steel, bioengineers build practical solutions using living cells and biological molecules. Which real-world project best demonstrates bioengineering?',
+                        visualEmoji: '👩‍🔬',
+                        visualTag: 'Bioengineering',
+                        options: [
+                            'Programming harmless yeast cells to brew life-saving insulin medicine',
+                            'Pouring reinforced concrete walls along a coastal harbour',
+                            'Wiring solar panels onto the roof of a community hall'
+                        ],
+                        correctAnswer: 'Programming harmless yeast cells to brew life-saving insulin medicine',
+                        hint: 'Field Clue: Look for the project that uses living biological cells as tiny factories rather than metal or concrete.',
+                        successMsg: 'Ka pai! Bioengineers design living systems—like engineered yeast—to safely manufacture essential medicines.'
+                    },
+                    {
+                        instruction: 'While sampling coastal soil near a Kekeno colony, a teammate insists every bacterium is a dangerous germ. What does modern microbiology actually reveal about most bacteria on Earth?',
+                        visualEmoji: '🦠',
+                        visualTag: 'Microbiome',
+                        options: [
+                            'Most bacteria are beneficial, recycling nutrients and supporting healthy bodies',
+                            'All bacteria cause disease and should be eliminated from ecosystems',
+                            'Bacteria only survive inside hospital laboratories and nowhere in nature'
+                        ],
+                        correctAnswer: 'Most bacteria are beneficial, recycling nutrients and supporting healthy bodies',
+                        hint: 'Field Clue: Think about how dead leaves turn back into fertile soil and how microbes in your gut help digest food.',
+                        successMsg: 'Great thinking! Only a small fraction of bacteria cause disease; most are vital helpers in ecosystems and human health.'
+                    },
+                    {
+                        instruction: 'You collect a drop of estuary water to examine single-celled algae and bacteria that are invisible to the naked eye. Which laboratory instrument reveals these microscopic cells?',
+                        visualEmoji: '🔍',
+                        visualTag: 'Microscopy',
+                        options: [
+                            'A microscope — which uses lenses or electrons to magnify tiny structures',
+                            'A telescope — which collects distant light from stars and planets',
+                            'A barometer — which measures changes in local air pressure'
+                        ],
+                        correctAnswer: 'A microscope — which uses lenses or electrons to magnify tiny structures',
+                        hint: 'Field Clue: The prefix "micro" means extremely small, and "scope" means to view closely.',
+                        successMsg: 'Spot on! Microscopes allow scientists to inspect individual cells, microbes, and intricate biological structures.'
+                    },
+                    {
+                        instruction: 'Who combines biology, chemistry, and problem-solving in a lab to analyse genomes, test safe medical therapies, and invent sustainable biological products?',
+                        visualEmoji: '🧪',
+                        visualTag: 'Bio-Scientists',
+                        options: [
+                            'Biotechnologists and bioengineers working across health and environmental labs',
+                            'Air-traffic controllers managing flight paths around busy airports',
+                            'Cartographers drawing elevation contours on regional hiking maps'
+                        ],
+                        correctAnswer: 'Biotechnologists and bioengineers working across health and environmental labs',
+                        hint: 'Field Clue: Focus on the scientific career that merges biology with laboratory innovation and engineering.',
+                        successMsg: 'Ka pai! Biotechnologists and bioengineers use scientific inquiry to solve health, food, and environmental challenges.'
+                    },
+                    {
+                        instruction: 'Instead of hammers and heavy wrenches, bioengineers work with precision micropipettes, sterile nutrient broths, temperature controls, and enzymes. Why do living cells require these delicate tools?',
+                        visualEmoji: '💧',
+                        visualTag: 'Sterile Lab Tools',
+                        options: [
+                            'Living cells are microscopic and need controlled environments to stay alive',
+                            'Metal tools are banned from all university science buildings worldwide',
+                            'Cells can only grow when frozen solid at sub-zero temperatures'
+                        ],
+                        correctAnswer: 'Living cells are microscopic and need controlled environments to stay alive',
+                        hint: 'Field Clue: Consider what happens to fragile living organisms if their environment gets contaminated, crushed, or overheated.',
+                        successMsg: 'Exact science! Living cells thrive when given clean nutrients, steady warmth, and gentle molecular tools.'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                stage: 'Sprout',
+                title: '3. Sprout: Genes & Fermentation',
+                icon: '🍞',
+                subject: 'Bio-Processes',
+                characterId: 'svg-kiwi',
+                levelSummary: 'You mastered targeted gene editing, drought-tolerant crops, yeast and lactic fermentation, and natural bioluminescence.',
+                questions: [
+                    {
+                        instruction: 'Modern gene-editing tools such as CRISPR act like guided molecular scissors inside a cell’s DNA sequence. What does making a targeted gene edit allow scientists to adjust?',
+                        visualEmoji: '✂️',
+                        visualTag: 'CRISPR Editing',
+                        options: [
+                            'A specific instruction, such as disease resistance or nutrient production',
+                            'The age of the organism, instantly turning adult plants back into seeds',
+                            'The laws of gravity affecting how tall a tree can grow'
+                        ],
+                        correctAnswer: 'A specific instruction, such as disease resistance or nutrient production',
+                        hint: 'Field Clue: Think of DNA like a sentence in a manual—editing one word changes a specific trait controlled by that gene.',
+                        successMsg: 'Ka pai! Targeted gene editing lets scientists modify precise traits without rewriting an organism’s entire genome.'
+                    },
+                    {
+                        instruction: 'Longer dry summers are stressing vegetable crops across eastern Aotearoa. How could plant biotechnologists help a crop survive drought using its own genetic toolkit?',
+                        visualEmoji: '☀️',
+                        visualTag: 'Crop Resilience',
+                        options: [
+                            'Enhance genes for deeper roots and tighter water-saving leaf pores',
+                            'Remove the plant’s chlorophyll so its leaves no longer absorb sunlight',
+                            'Replace the plant’s water-transport vessels with solid wood'
+                        ],
+                        correctAnswer: 'Enhance genes for deeper roots and tighter water-saving leaf pores',
+                        hint: 'Field Clue: To survive dry weather, a plant must find more underground moisture and lose less water vapour through its leaves.',
+                        successMsg: 'Brilliant! Stronger root architecture and water-conserving leaf pores directly improve drought resilience.'
+                    },
+                    {
+                        instruction: 'When baking sourdough bread, bakers mix warm water, flour, and living yeast fungi, then let the dough rest. Why does the dough expand into a light, spongy loaf?',
+                        visualEmoji: '🍞',
+                        visualTag: 'Yeast Fermentation',
+                        options: [
+                            'Yeast ferments sugars and releases carbon dioxide gas bubbles trapped in dough',
+                            'Flour melts into steam at room temperature before entering the oven',
+                            'Salt reacts chemically with the mixing bowl to inflate the bread'
+                        ],
+                        correctAnswer: 'Yeast ferments sugars and releases carbon dioxide gas bubbles trapped in dough',
+                        hint: 'Field Clue: Yeast are living microbes—when they feed on dough sugars, they release a harmless gas that forms tiny pockets.',
+                        successMsg: 'Well done! Yeast fermentation is one of humanity’s oldest everyday examples of biotechnology at work.'
+                    },
+                    {
+                        instruction: 'Cheesemakers add carefully chosen starter bacteria to warm milk during cheese production. How do these helpful microbes transform runny liquid milk into firm, tangy cheese curds?',
+                        visualEmoji: '🧀',
+                        visualTag: 'Lactic Cultures',
+                        options: [
+                            'They convert milk sugars into mild lactic acid, causing milk proteins to clump',
+                            'They freeze the water inside the milk into microscopic ice crystals',
+                            'They absorb all the liquid milk and swell until they form a yellow block'
+                        ],
+                        correctAnswer: 'They convert milk sugars into mild lactic acid, causing milk proteins to clump',
+                        hint: 'Field Clue: Think about what happens to milk proteins when a gentle acid changes the liquid’s chemistry.',
+                        successMsg: 'Ka pai! Lactic acid produced by friendly bacteria lowers pH and coagulates milk proteins into curds.'
+                    },
+                    {
+                        instruction: 'Inside dark limestone caves and along coastal bays in Aotearoa, glowworms and marine plankton emit a cool living light. What biological process produces this natural glow?',
+                        visualEmoji: '✨',
+                        visualTag: 'Bioluminescence',
+                        options: [
+                            'Bioluminescence — a gene-guided enzyme reaction that releases light energy',
+                            'Solar reflection — storing daytime sunlight inside transparent scales',
+                            'Combustion — burning tiny sparks of real fire inside their bodies'
+                        ],
+                        correctAnswer: 'Bioluminescence — a gene-guided enzyme reaction that releases light energy',
+                        hint: 'Field Clue: Living light does not burn the organism—it comes from specialised proteins reacting cleanly inside cells.',
+                        successMsg: 'Awesome! Bioluminescence converts chemical energy directly into cool light with almost zero wasted heat.'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                stage: 'Sprout',
+                title: '4. Sprout: Immunity & Soil Health',
+                icon: '🛡️',
+                subject: 'Living Defences',
+                characterId: 'svg-huntaway',
+                levelSummary: 'You connected universal genetic code, adaptive antibodies, vaccines, wildlife diagnostics, and soil bioremediation.',
+                questions: [
+                    {
+                        instruction: 'Bioengineers have successfully transferred a light-producing gene pathway from bioluminescent fungi into ornamental houseplants. What happens when the plant’s cells read those new instructions?',
+                        visualEmoji: '🌿',
+                        visualTag: 'Gene Transfer',
+                        options: [
+                            'The plant produces glowing molecules and emits a soft green glow in darkness',
+                            'The plant stops needing water or soil and turns into a mushroom',
+                            'The plant explodes with heat as soon as the sun goes down'
+                        ],
+                        correctAnswer: 'The plant produces glowing molecules and emits a soft green glow in darkness',
+                        hint: 'Field Clue: Because DNA uses the same universal code across living kingdoms, a plant cell can read and build the fungal glow enzymes.',
+                        successMsg: 'Ka pai! Shared genetic code lets cells follow transferred instructions to produce bioluminescent light safely.'
+                    },
+                    {
+                        instruction: 'When an unfamiliar cold virus enters your respiratory tract, specialised white blood cells identify its surface shape. How does your adaptive immune system fight off the invader?',
+                        visualEmoji: '🛡️',
+                        visualTag: 'Antibodies',
+                        options: [
+                            'By producing custom antibodies that tag and neutralise the virus',
+                            'By thickening your skin so air can no longer enter your lungs',
+                            'By switching off cell division until the virus leaves on its own'
+                        ],
+                        correctAnswer: 'By producing custom antibodies that tag and neutralise the virus',
+                        hint: 'Field Clue: Think of specialised Y-shaped defence proteins shaped to lock onto a specific germ.',
+                        successMsg: 'Spot on! Antibodies lock onto specific pathogens so your immune system can clear the infection efficiently.'
+                    },
+                    {
+                        instruction: 'A rural vet gives a young Huntaway working dog a routine vaccination before winter. How does a vaccine protect the dog from a dangerous pathogen without causing severe disease?',
+                        visualEmoji: '💉',
+                        visualTag: 'Vaccination',
+                        options: [
+                            'It safely trains immune memory using a harmless piece or blueprint of the germ',
+                            'It coats the dog’s fur with a permanent invisible plastic shield',
+                            'It replaces the dog’s red blood cells with synthetic laboratory fluid'
+                        ],
+                        correctAnswer: 'It safely trains immune memory using a harmless piece or blueprint of the germ',
+                        hint: 'Field Clue: Compare a vaccine to a safe practice drill—it teaches white blood cells what to recognise before the real germ arrives.',
+                        successMsg: 'Ka pai! Vaccines build lasting immune memory so the body responds rapidly if the real pathogen ever appears.'
+                    },
+                    {
+                        instruction: 'Wildlife veterinarians in Aotearoa test endangered birds for hidden fungal lung infections using rapid DNA swabs and tailored antifungals. How does biotechnology strengthen animal conservation?',
+                        visualEmoji: '🐾',
+                        visualTag: 'Wildlife Care',
+                        options: [
+                            'By enabling fast, accurate diagnosis and targeted medical care for vulnerable wildlife',
+                            'By teaching wild animals to avoid human cities using radio broadcasts',
+                            'By removing the need for clean habitats and native forest food sources'
+                        ],
+                        correctAnswer: 'By enabling fast, accurate diagnosis and targeted medical care for vulnerable wildlife',
+                        hint: 'Field Clue: Early detection matters hugely for rare species—how do genetic swabs help vets act in time?',
+                        successMsg: 'Well done! Rapid biotech diagnostics help conservation vets detect and treat wildlife illnesses before they spread.'
+                    },
+                    {
+                        instruction: 'After an old diesel tank leaks into roadside soil, environmental scientists introduce specialised pollutant-degrading bacteria to the site. How does this bioremediation process restore the soil?',
+                        visualEmoji: '🌍',
+                        visualTag: 'Bioremediation',
+                        options: [
+                            'Microbes digest the toxic fuel molecules and break them into harmless water and gas',
+                            'Microbes push the heavy fuel deeper underground until it reaches the ocean',
+                            'Microbes turn the spilled diesel into solid glass stones on the surface'
+                        ],
+                        correctAnswer: 'Microbes digest the toxic fuel molecules and break them into harmless water and gas',
+                        hint: 'Field Clue: Some specialised bacteria use chemical pollutants as an energy source, breaking complex toxins down into simple compounds.',
+                        successMsg: 'Ka pai! Bioremediation harnesses hungry microbes to break hazardous pollutants down into safer natural substances.'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                stage: 'Sprout',
+                title: '5. Sprout: Plant & Bio-Inspired Tech',
+                icon: '🕸️',
+                subject: 'Botanical Science',
+                characterId: 'svg-kea',
+                levelSummary: 'You examined plant wound defence, gene silencing, biofortified crops, ocean nutrient cycling, and spider-silk biomimicry.',
+                questions: [
+                    {
+                        instruction: 'When high alpine winds snap a branch on a native Tōtara tree, thick sticky resin seals over the fresh break. How does this biological defence help the tree survive?',
+                        visualEmoji: '🌲',
+                        visualTag: 'Plant Defence',
+                        options: [
+                            'It blocks invading fungi and insects while preventing vital moisture loss',
+                            'It glues the snapped branch back into place so it grows immediately',
+                            'It attracts wood-boring beetles to clean away the tree’s outer bark'
+                        ],
+                        correctAnswer: 'It blocks invading fungi and insects while preventing vital moisture loss',
+                        hint: 'Field Clue: Think of tree resin like a natural antiseptic plaster covering a scraped knee.',
+                        successMsg: 'Great deduction! Plant resins physically seal wounds and contain antimicrobial compounds that keep pathogens out.'
+                    },
+                    {
+                        instruction: 'Fresh apple slices turn brown within minutes because a specific apple enzyme reacts with oxygen in the air. How did biotechnologists develop non-browning apples without chemical sprays?',
+                        visualEmoji: '🍎',
+                        visualTag: 'Gene Silencing',
+                        options: [
+                            'By gently silencing the gene that instructs cells to make the browning enzyme',
+                            'By injecting white food colouring into the apple tree’s roots each spring',
+                            'By removing all oxygen from inside the orchard’s soil'
+                        ],
+                        correctAnswer: 'By gently silencing the gene that instructs cells to make the browning enzyme',
+                        hint: 'Field Clue: If a single enzyme causes the browning reaction, what happens when you dial down the gene that builds that enzyme?',
+                        successMsg: 'Ka pai! Gene silencing reduces the browning enzyme, cutting food waste while keeping the apple crisp and nutritious.'
+                    },
+                    {
+                        instruction: 'In communities facing vitamin A deficiency, scientists developed nutrient-enriched crops like golden rice and high-beta-carotene carrots. What is this strategy of boosting nutrition inside crops called?',
+                        visualEmoji: '🥕',
+                        visualTag: 'Biofortification',
+                        options: [
+                            'Biofortification — increasing essential vitamins or minerals directly inside food plants',
+                            'Pasteurisation — briefly heating liquids to kill harmful spoilage microbes',
+                            'Desalination — filtering dissolved salt out of ocean seawater'
+                        ],
+                        correctAnswer: 'Biofortification — increasing essential vitamins or minerals directly inside food plants',
+                        hint: 'Field Clue: "Fortify" means to strengthen, and "bio" refers to building those extra nutrients right inside the living plant.',
+                        successMsg: 'Spot on! Biofortification strengthens staple crops from the inside out to help prevent hidden malnutrition.'
+                    },
+                    {
+                        instruction: 'Whales dive deep to feed and release iron-rich waste near sunlit ocean waters, fertilising microscopic plankton that absorb carbon. Are whales bioengineers, or what role do they play?',
+                        visualEmoji: '🐳',
+                        visualTag: 'Ecosystem Role',
+                        options: [
+                            'They are natural ecosystem engineers whose biology cycles vital ocean nutrients',
+                            'They are laboratory bioengineers who redesign plankton DNA underwater',
+                            'They have no effect on ocean chemistry because plankton only need rainwater'
+                        ],
+                        correctAnswer: 'They are natural ecosystem engineers whose biology cycles vital ocean nutrients',
+                        hint: 'Field Clue: Distinguish between human laboratory bioengineering and the natural ecological services wild species perform.',
+                        successMsg: 'Ka pai! Whales act as natural ecosystem engineers, pumping nutrients upward to fuel marine food webs and carbon capture.'
+                    },
+                    {
+                        instruction: 'An orb-weaver spider spins silk threads thinner than a human hair that still absorb the impact of fast-flying insects without breaking. How does spider silk compare to steel of equal weight?',
+                        visualEmoji: '🕸️',
+                        visualTag: 'Biomimicry',
+                        options: [
+                            'Pound for pound, spider dragline silk is several times stronger and stretchier than steel',
+                            'Spider silk is weaker than wet tissue paper and only holds tiny dust specks',
+                            'Spider silk is actually spun from microscopic metallic iron fibres'
+                        ],
+                        correctAnswer: 'Pound for pound, spider dragline silk is several times stronger and stretchier than steel',
+                        hint: 'Field Clue: Nature arranges silk protein chains with extraordinary toughness, outperforming many human-made alloys weight for weight.',
+                        successMsg: 'Incredible, right? Spider silk’s protein architecture inspires biomimicry engineers designing lightweight, ultra-tough materials.'
+                    }
+                ]
+            },
+            {
+                id: 6,
+                stage: 'Sprout',
+                title: '6. Sprout: Bio-Materials & Bionics',
+                icon: '🏗️',
+                subject: 'Building With Life',
+                characterId: 'svg-whio',
+                levelSummary: 'You explored recombinant silk fermentation, tissue-engineered skin grafts, bionic limbs, 3D bioprinting, and microbial composting.',
+                questions: [
+                    {
+                        instruction: 'Farming thousands of spiders for silk fails because spiders are territorial and eat each other. How do bioengineers manufacture spider-silk fibres sustainably without farming spiders?',
+                        visualEmoji: '🧵',
+                        visualTag: 'Bio-Fibres',
+                        options: [
+                            'By inserting the silk-protein gene into harmless yeast or bacteria in fermentation tanks',
+                            'By collecting abandoned cobwebs from forests and melting them with plastic glue',
+                            'By feeding steel wire to silkworms until they spin metallic cocoons'
+                        ],
+                        correctAnswer: 'By inserting the silk-protein gene into harmless yeast or bacteria in fermentation tanks',
+                        hint: 'Field Clue: Remember, bioengineers copy the genetic recipe rather than keeping the wild animal itself.',
+                        successMsg: 'Ka pai! Recombinant fermentation lets microbes brew pure silk proteins cleanly without disturbing a single spider.'
+                    },
+                    {
+                        instruction: 'When a patient suffers a severe burn, medical researchers can collect a postage-stamp sample of their healthy skin cells. How does tissue engineering help heal large wounds safely?',
+                        visualEmoji: '🩹',
+                        visualTag: 'Tissue Grafts',
+                        options: [
+                            'By growing the patient’s own cells into new skin sheets that the body will not reject',
+                            'By sewing waterproof synthetic fabric permanently over the burn',
+                            'By freezing the wound until new skin grows overnight without cells'
+                        ],
+                        correctAnswer: 'By growing the patient’s own cells into new skin sheets that the body will not reject',
+                        hint: 'Field Clue: Why is growing replacement tissue from the patient’s own cells safer than using foreign material?',
+                        successMsg: 'Well done! Using a patient’s own cells creates matching biological grafts that integrate smoothly and lower rejection risk.'
+                    },
+                    {
+                        instruction: 'When an injured athlete or working dog loses part of a leg, bionic engineers design custom prosthetic limbs. How do advanced bionic prosthetics help restore agile, natural movement?',
+                        visualEmoji: '🦾',
+                        visualTag: 'Bionic Limbs',
+                        options: [
+                            'By pairing lightweight biocompatible frames with sensors that respond to muscle signals',
+                            'By attaching heavy solid-iron rods that cannot bend at the joints',
+                            'By relying purely on magnets placed inside the ground beneath them'
+                        ],
+                        correctAnswer: 'By pairing lightweight biocompatible frames with sensors that respond to muscle signals',
+                        hint: 'Field Clue: Bionics merges biology with robotics—think about how sensors read signals from remaining muscles.',
+                        successMsg: 'Ka pai! Bionic limbs translate tiny electrical muscle signals into smooth, responsive motion.'
+                    },
+                    {
+                        instruction: 'Instead of melting hard plastic filament, medical 3D bioprinters deposit layers of living human cells suspended in a soft hydrogel. What is a primary future goal of 3D bioprinting?',
+                        visualEmoji: '🖨️',
+                        visualTag: '3D Bioprinting',
+                        options: [
+                            'Printing custom replacement tissues—like cartilage or heart patches—for patients in need',
+                            'Printing paper textbooks faster for university biology libraries',
+                            'Printing plastic ocean buoys to mark harbour shipping lanes'
+                        ],
+                        correctAnswer: 'Printing custom replacement tissues—like cartilage or heart patches—for patients in need',
+                        hint: 'Field Clue: Think about why medical scientists carefully arrange living cells into three-dimensional shapes.',
+                        successMsg: 'Spot on! 3D bioprinting builds layered cellular scaffolds aimed at repairing damaged tissues and organs.'
+                    },
+                    {
+                        instruction: 'Your school kura collects fruit peels, coffee grounds, and autumn leaves in a warm aerated compost bay. What biological team turns those scraps back into rich dark humus?',
+                        visualEmoji: '🍂',
+                        visualTag: 'Decomposers',
+                        options: [
+                            'Decomposer microbes, fungi, and invertebrates breaking organic matter into plant nutrients',
+                            'Sunlight evaporating the solid food scraps directly into clean sand',
+                            'Rainwater dissolving the scraps into pure synthetic fertiliser pellets'
+                        ],
+                        correctAnswer: 'Decomposer microbes, fungi, and invertebrates breaking organic matter into plant nutrients',
+                        hint: 'Field Clue: Warmth inside an active compost heap is generated by billions of tiny living organisms at work.',
+                        successMsg: 'Ka pai! Microbial decomposers close nature’s nutrient loop, turning food waste back into living soil.'
+                    }
+                ]
+            },
+            {
+                id: 7,
+                stage: 'Stem',
+                title: '7. Stem: Clean Eco-Tech',
+                icon: '♻️',
+                subject: 'Green Innovation',
+                characterId: 'svg-tui',
+                levelSummary: 'You evaluated cultivated meat, algal biofuels, biodegradable PHA bioplastics, biosensor dressings, and targeted biocontrol.',
+                questions: [
+                    {
+                        instruction: 'Traditional livestock farming requires large areas of land and freshwater while producing greenhouse gases. How does cellular agriculture aim to grow real animal protein with a smaller footprint?',
+                        visualEmoji: '🍔',
+                        visualTag: 'Cellular Ag',
+                        options: [
+                            'By nurturing a tiny sample of animal muscle cells in nutrient-rich bioreactors',
+                            'By grinding up clay and seasoning it to resemble cooked meat',
+                            'By shrinking whole herds of cattle to fit inside glass greenhouses'
+                        ],
+                        correctAnswer: 'By nurturing a tiny sample of animal muscle cells in nutrient-rich bioreactors',
+                        hint: 'Field Clue: "Cellular" tells you scientists grow just the muscle and fat cells directly, without raising the entire animal.',
+                        successMsg: 'Great analysis! Cultivated meat grows genuine animal cells in controlled tanks, potentially cutting land and emission impacts.'
+                    },
+                    {
+                        instruction: 'Microscopic green algae multiply rapidly in sunlit ponds using carbon dioxide, storing energy-rich lipid oils inside their cells. How can bioengineers refine algae into cleaner transport fuel?',
+                        visualEmoji: '⛽',
+                        visualTag: 'Algal Biofuel',
+                        options: [
+                            'By extracting the algal oils and converting them into renewable biodiesel or jet fuel',
+                            'By pouring raw wet pond slime directly into a car’s petrol tank',
+                            'By drying the algae into solid bricks and stacking them under the tyres'
+                        ],
+                        correctAnswer: 'By extracting the algal oils and converting them into renewable biodiesel or jet fuel',
+                        hint: 'Field Clue: Just like plant oils can be refined into biofuel, microscopic algae pack high oil yields without using farmland.',
+                        successMsg: 'Ka pai! Algal biofuels recycle captured carbon dioxide into renewable liquid fuels without clearing forests.'
+                    },
+                    {
+                        instruction: 'Conventional fossil-fuel plastics persist in the moana for centuries, breaking into microplastics that harm marine life. Why are microbial bioplastics like PHA often safer for ecosystems?',
+                        visualEmoji: '🥤',
+                        visualTag: 'Bioplastics',
+                        options: [
+                            'Soil and marine microbes can naturally digest bioplastic polymers back into harmless compounds',
+                            'Bioplastics are completely indestructible and sink permanently into ocean trenches',
+                            'Bioplastics dissolve instantly the moment they touch a single drop of cold water'
+                        ],
+                        correctAnswer: 'Soil and marine microbes can naturally digest bioplastic polymers back into harmless compounds',
+                        hint: 'Field Clue: Ask what happens to the packaging after it is discarded—can nature’s decomposers recognise and break it down?',
+                        successMsg: 'Well reasoned! Truly biodegradable bioplastics can be broken down by natural microbes instead of polluting oceans for centuries.'
+                    },
+                    {
+                        instruction: 'Peeling off a medical dressing repeatedly to check for hidden infection can slow wound healing. How does a smart biosensor bandage alert nurses to bacteria without being removed?',
+                        visualEmoji: '🩺',
+                        visualTag: 'Smart Dressings',
+                        options: [
+                            'Embedded bio-reactive dyes change colour when bacterial acidity or enzymes rise',
+                            'A tiny loudspeaker inside the cotton plays a song whenever the patient moves',
+                            'The bandage heats up to boiling point to sterilise the skin automatically'
+                        ],
+                        correctAnswer: 'Embedded bio-reactive dyes change colour when bacterial acidity or enzymes rise',
+                        hint: 'Field Clue: Infections subtly alter a wound’s pH and chemical signals—a biosensor translates that chemical shift into a visual signal.',
+                        successMsg: 'Ka pai! Biosensor bandages detect early biochemical infection cues, protecting healing tissue and guiding timely treatment.'
+                    },
+                    {
+                        instruction: 'Invasive mosquito species spread serious illnesses like dengue and malaria in warm regions. How can genetic biocontrol reduce disease-carrying mosquito populations without spraying broad chemical pesticides?',
+                        visualEmoji: '🦟',
+                        visualTag: 'Biocontrol',
+                        options: [
+                            'By releasing sterile or gene-modified male mosquitoes whose offspring cannot survive',
+                            'By draining every freshwater wetland and lake so no insects can exist',
+                            'By spraying sticky sugar syrup across every forest canopy'
+                        ],
+                        correctAnswer: 'By releasing sterile or gene-modified male mosquitoes whose offspring cannot survive',
+                        hint: 'Field Clue: Male mosquitoes do not bite—targeting reproduction affects only the single pest species while sparing bees and native insects.',
+                        successMsg: 'Smart thinking! Species-specific genetic biocontrol lowers pest numbers while avoiding toxic pesticide harm to beneficial pollinators.'
+                    }
+                ]
+            },
+            {
+                id: 8,
+                stage: 'Stem',
+                title: '8. Stem: Conservation Rescue',
+                icon: '🌊',
+                subject: 'Protecting Nature',
+                characterId: 'svg-ruru',
+                levelSummary: 'You analysed marine oil-spill microbes, DNA decay limits, Kauri dieback biosecurity, coral reef resilience, and mycelium textiles.',
+                questions: [
+                    {
+                        instruction: 'After a ship spills crude oil along a rocky shoreline, floating booms and skimmers still leave a toxic slick behind. How can marine biotechnology help complete the recovery?',
+                        visualEmoji: '🛢️',
+                        visualTag: 'Marine Recovery',
+                        options: [
+                            'By boosting naturally occurring oil-eating marine bacteria with oxygen and nutrients',
+                            'By dumping tonnes of household dish soap across the entire reef',
+                            'By covering the coastal seabed with a permanent sheet of concrete'
+                        ],
+                        correctAnswer: 'By boosting naturally occurring oil-eating marine bacteria with oxygen and nutrients',
+                        hint: 'Field Clue: Certain ocean bacteria already feed on hydrocarbons—scientists help them multiply faster to break down the remaining oil.',
+                        successMsg: 'Ka pai! Marine bioremediation accelerates hydrocarbon-degrading microbes to help restore coastal ecosystems safely.'
+                    },
+                    {
+                        instruction: 'A classmate wonders why biotechnologists cannot clone a real Tyrannosaurus rex from a 66-million-year-old fossil bone. What biological reality prevents bringing non-avian dinosaurs back?',
+                        visualEmoji: '🦖',
+                        visualTag: 'Ancient DNA',
+                        options: [
+                            'DNA chemically decays over millions of years, leaving no readable dinosaur genome',
+                            'Dinosaurs had no DNA because genetic molecules only evolved recently',
+                            'Modern birds refuse to share incubator space with older reptile eggs'
+                        ],
+                        correctAnswer: 'DNA chemically decays over millions of years, leaving no readable dinosaur genome',
+                        hint: 'Field Clue: Think of DNA like ink on fragile paper—after a few million years, chemical bonds shatter into unreadable fragments.',
+                        successMsg: 'Spot on! DNA breaks down far too fast to survive 66 million years, though living birds carry dinosaurs’ evolutionary legacy.'
+                    },
+                    {
+                        instruction: 'A microscopic water mould causes Kauri dieback by invading the roots of Aotearoa’s giant native pines. How do conservation teams unite biosecurity with biotechnology to defend the ngahere?',
+                        visualEmoji: '🌳',
+                        visualTag: 'Forest Biosecurity',
+                        options: [
+                            'Combining clean-boot track hygiene with genetic screening for naturally resistant trees',
+                            'Clearing away all surrounding ferns so Kauri roots are exposed to dry sunlight',
+                            'Importing foreign pine trees to replace every ancient forest sanctuary'
+                        ],
+                        correctAnswer: 'Combining clean-boot track hygiene with genetic screening for naturally resistant trees',
+                        hint: 'Field Clue: Stopping soil movement prevents the pathogen spreading today, while genomics identifies resilient trees for tomorrow.',
+                        successMsg: 'Ka pai! Pairing strict biosecurity with genomic resilience research gives Aotearoa’s Kauri forests the strongest defence.'
+                    },
+                    {
+                        instruction: 'Marine heatwaves cause corals to expel their vital photosynthetic algae partners, triggering widespread coral bleaching. How can assisted-evolution biotechnology help reefs endure warmer oceans?',
+                        visualEmoji: '🪸',
+                        visualTag: 'Coral Symbiosis',
+                        options: [
+                            'By selectively breeding heat-tolerant corals and resilient symbiotic algae in marine labs',
+                            'By painting bleached white coral skeletons with bright waterproof dye',
+                            'By towing massive icebergs across tropical seas every summer'
+                        ],
+                        correctAnswer: 'By selectively breeding heat-tolerant corals and resilient symbiotic algae in marine labs',
+                        hint: 'Field Clue: Reef survival depends on the partnership between the coral animal and its microscopic algae staying intact during heat stress.',
+                        successMsg: 'Excellent! Strengthening heat-tolerant coral-algae partnerships buys vital time while humanity cuts greenhouse emissions.'
+                    },
+                    {
+                        instruction: 'Synthetic fast-fashion fabrics shed microplastics into waterways during every laundry cycle. How are bio-material designers growing durable, leather-like clothing from fungi instead of oil?',
+                        visualEmoji: '🍄',
+                        visualTag: 'Mycelium Fabric',
+                        options: [
+                            'By cultivating dense sheets of fungal mycelium roots fed on agricultural byproducts',
+                            'By sewing giant forest toadstool caps together with fishing line',
+                            'By melting polyester bottles and sprinkling dried mushroom powder on top'
+                        ],
+                        correctAnswer: 'By cultivating dense sheets of fungal mycelium roots fed on agricultural byproducts',
+                        hint: 'Field Clue: Beneath every mushroom grows an interwoven network of strong natural root-like threads called mycelium.',
+                        successMsg: 'Ka pai! Mycelium bio-textiles turn farm waste into supple, biodegradable fabrics without petroleum plastics.'
+                    }
+                ]
+            },
+            {
+                id: 9,
+                stage: 'Stem',
+                title: '9. Stem: Frontier Bioscience',
+                icon: '🚀',
+                subject: 'Future Horizons',
+                characterId: 'svg-takahe',
+                levelSummary: 'You explored breath biosensors, targeted nanocarriers, orbital space agriculture, human organoids, and Kākāpō bioinformatics.',
+                questions: [
+                    {
+                        instruction: 'Infections and metabolic changes subtly alter the trace gases a person exhales in their breath. How do cutting-edge medical biosensors detect early signs of illness painlessly?',
+                        visualEmoji: '💨',
+                        visualTag: 'Breath Sensors',
+                        options: [
+                            'By identifying specific volatile chemical markers in a simple breath sample',
+                            'By measuring how loudly a patient can whistle into a microphone',
+                            'By checking whether the patient’s breath feels cold or warm on glass'
+                        ],
+                        correctAnswer: 'By identifying specific volatile chemical markers in a simple breath sample',
+                        hint: 'Field Clue: Like a medical sniffer dog, electronic biosensors detect microscopic signature molecules carried in exhaled air.',
+                        successMsg: 'Well done! Breath biosensors spot biochemical disease markers early, making screening fast and non-invasive.'
+                    },
+                    {
+                        instruction: 'Standard medicines circulate throughout the entire bloodstream, sometimes irritating healthy organs alongside diseased cells. How do engineered microscopic nanocarriers make medical treatment more precise?',
+                        visualEmoji: '🩸',
+                        visualTag: 'Nanomedicine',
+                        options: [
+                            'They carry surface keys that unlock and release medicine specifically at target cells',
+                            'They expand to block blood vessels so medicine stays permanently in one arm',
+                            'They replace the body’s immune system with miniature metal gears'
+                        ],
+                        correctAnswer: 'They carry surface keys that unlock and release medicine specifically at target cells',
+                        hint: 'Field Clue: Think of a nanocarrier as an addressed parcel—molecular tags ensure the drug opens right where it is needed.',
+                        successMsg: 'Ka pai! Targeted nanomedicine concentrates treatment at diseased cells while reducing unwanted side effects.'
+                    },
+                    {
+                        instruction: 'Astronauts on multi-year missions to Mars cannot pack enough fresh salad greens for the entire journey. How are space biotechnologists adapting food crops for compact orbital habitats?',
+                        visualEmoji: '🪐',
+                        visualTag: 'Space Crops',
+                        options: [
+                            'Selecting compact, fast-growing plants that thrive under LED light with recycled water',
+                            'Building tiny pressurised spacesuits for full-sized orchard trees outside the ship',
+                            'Growing plants in complete darkness using only powdered moon dust'
+                        ],
+                        correctAnswer: 'Selecting compact, fast-growing plants that thrive under LED light with recycled water',
+                        hint: 'Field Clue: Space habitats have tight power, water, and room budgets—crops must yield maximum nutrition in minimal space.',
+                        successMsg: 'Brilliant! Controlled-environment space crops provide fresh vitamins, recycle air, and inspire water-saving farms on Earth.'
+                    },
+                    {
+                        instruction: 'Before approving new eye drops or medications, scientists must confirm both safety and effectiveness. How do lab-grown miniature organ tissues—such as tear-gland organoids—improve medical testing?',
+                        visualEmoji: '👁️',
+                        visualTag: 'Organoids',
+                        options: [
+                            'They model real human cell responses accurately while reducing animal testing',
+                            'They allow doctors to skip safety checks completely before selling medicines',
+                            'They turn artificial eye drops into living insects inside the bottle'
+                        ],
+                        correctAnswer: 'They model real human cell responses accurately while reducing animal testing',
+                        hint: 'Field Clue: Because organoids are grown from human cells, they mimic how real human tissue reacts to a medicine.',
+                        successMsg: 'Ka pai! Organoids deliver more human-relevant safety data while supporting kinder, more ethical laboratory science.'
+                    },
+                    {
+                        instruction: 'Aotearoa’s Kākāpō Recovery Programme sequenced the full genome of nearly every surviving Kākāpō—billions of DNA letters. How do conservation scientists store, compare, and decode such enormous datasets?',
+                        visualEmoji: '💻',
+                        visualTag: 'Bioinformatics',
+                        options: [
+                            'Using bioinformatics — specialised computer databases and algorithms built for genetic data',
+                            'Writing every single DNA letter by hand inside giant paper notebooks',
+                            'Memorising each bird’s genetic sequence before every breeding season'
+                        ],
+                        correctAnswer: 'Using bioinformatics — specialised computer databases and algorithms built for genetic data',
+                        hint: 'Field Clue: Combine "bio" (biology) with "informatics" (computing and data science) to handle billions of genetic letters.',
+                        successMsg: 'Spot on! Bioinformatics lets conservationists spot disease risks and protect genetic diversity across the Kākāpō population.'
+                    }
+                ]
+            },
+            {
+                id: 10,
+                stage: 'Bloom',
+                title: '10. Bloom: Bio-Ethics & Kaitiakitanga',
+                icon: '👑',
+                subject: 'Responsible Leadership',
+                characterId: 'svg-piwakawaka',
+                levelSummary: 'You demonstrated Junior Kaitiaki leadership across ecological safety testing, river eDNA restoration, bioethics, and Mātauranga Māori partnership.',
+                questions: [
+                    {
+                        instruction: 'Imagine bioengineering a strawberry cultivar packed with extra antioxidants and rich flavour. Before releasing any new crop outdoors, what must a responsible scientist test alongside great taste?',
+                        visualEmoji: '🍓',
+                        visualTag: 'Safety Testing',
+                        options: [
+                            'Human allergy safety, pollinator health, and whether it could disrupt local ecosystems',
+                            'Only whether the berries look bright enough for supermarket advertisements',
+                            'Whether the strawberry plants can survive inside a household freezer'
+                        ],
+                        correctAnswer: 'Human allergy safety, pollinator health, and whether it could disrupt local ecosystems',
+                        hint: 'Field Clue: Responsible innovation weighs both benefits and unintended trade-offs for people, insects, and surrounding ecosystems.',
+                        successMsg: 'Ka pai! Thorough safety, ecological, and allergen testing ensures new food innovations truly benefit communities and nature.'
+                    },
+                    {
+                        instruction: 'Native Kōkopu and Kōura populations are declining in a local stream bordered by bare pasture. Which combined biotechnology and Kaitiakitanga plan best diagnoses and restores waterway health?',
+                        visualEmoji: '🐟',
+                        visualTag: 'eDNA & Riparian',
+                        options: [
+                            'Sample river eDNA to track hidden species while planting shady native riparian buffers',
+                            'Pour chemical bleach into the river to remove every microbe and insect',
+                            'Pave the muddy stream banks with concrete slabs to stop all plants growing'
+                        ],
+                        correctAnswer: 'Sample river eDNA to track hidden species while planting shady native riparian buffers',
+                        hint: 'Field Clue: Environmental DNA reveals which species live upstream without harming them, while streamside plants filter runoff and cool the water.',
+                        successMsg: 'Outstanding! Pairing eDNA monitoring with riparian planting upholds Te Mana o te Wai and restores aquatic habitats.'
+                    },
+                    {
+                        instruction: 'Just because a laboratory technique can modify a living organism’s DNA does not automatically mean scientists should proceed. What core principle guides responsible bioethical decisions?',
+                        visualEmoji: '⚖️',
+                        visualTag: 'Bioethics',
+                        options: [
+                            'Weighing safety, fairness, ecological respect, and informed consent before acting',
+                            'Rushing every invention to market first before anyone else tests it',
+                            'Keeping all scientific experiments secret from communities and regulators'
+                        ],
+                        correctAnswer: 'Weighing safety, fairness, ecological respect, and informed consent before acting',
+                        hint: 'Field Clue: Bioethics asks not only "Can we build this?" but "Is it safe, fair, and respectful of all living things?"',
+                        successMsg: 'Ka pai! Strong bioethics puts transparency, precaution, and respect for life at the centre of every scientific choice.'
+                    },
+                    {
+                        instruction: 'Across Aotearoa, researchers collaborate with local communities on Mānuka antimicrobial studies and Kākāpō genomics. Why does uniting Mātauranga Māori with modern biotechnology strengthen conservation outcomes?',
+                        visualEmoji: '🤝',
+                        visualTag: 'Knowledge Partnership',
+                        options: [
+                            'It weaves generations of ecological observation and guardianship together with modern lab tools',
+                            'It replaces laboratory experiments so scientists no longer need microscopes',
+                            'It limits conservation work strictly to museums rather than living forests'
+                        ],
+                        correctAnswer: 'It weaves generations of ecological observation and guardianship together with modern lab tools',
+                        hint: 'Field Clue: Consider how long-term local knowledge of ecosystems complements precision laboratory measurement.',
+                        successMsg: 'Tino pai rawa atu! Respectful partnership between Mātauranga Māori and modern science enriches both knowledge and Kaitiakitanga.'
+                    },
+                    {
+                        instruction: 'As future scientists, voters, and Junior Kaitiaki of Aotearoa, you will help shape how new biotechnologies are governed. Who holds the responsibility for ensuring biotech serves people and Papatūānuku?',
+                        visualEmoji: '👑',
+                        visualTag: 'Shared Stewardship',
+                        options: [
+                            'All of us — informed citizens, scientists, and communities working together ethically',
+                            'Automated computer algorithms operating without any human oversight',
+                            'A single private company making choices behind closed doors'
+                        ],
+                        correctAnswer: 'All of us — informed citizens, scientists, and communities working together ethically',
+                        hint: 'Field Clue: Science belongs to society—healthy biotechnology relies on shared public understanding, accountability, and care.',
+                        successMsg: 'Tino pai rawa atu! Informed, compassionate Kaitiaki like you ensure biotechnology heals both people and Papatūānuku.'
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================================
+           CONFETTI & UTILITY HELPERS
+           ========================================================= */
+        function shuffleArray(items) {
+            const arr = [...items];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function burstEcoConfetti(x, y) {
+            const symbols = ['🧬', '🌿', '⭐', '🔬', '✨', '💚'];
+            for (let i = 0; i < 24; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle text-2xl sm:text-3xl drop-shadow-md';
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 75 + Math.random() * 145;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 360}deg`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 860);
+            }
+        }
+
+        function getStageBadgeColors(stage) {
+            switch (stage) {
+                case 'Seed': return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                case 'Sprout': return 'bg-teal-100 text-teal-800 border-teal-300';
+                case 'Stem': return 'bg-cyan-100 text-cyan-800 border-cyan-300';
+                case 'Bloom': return 'bg-amber-100 text-amber-800 border-amber-300';
+                default: return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+            }
+        }
+
+        /* =========================================================
+           HUB RENDERING & QA UNLOCK (Phase 1 & Phase 5)
+           ========================================================= */
+        function renderHub() {
+            const container = document.getElementById('map-nodes');
+            container.innerHTML = '';
+
+            // Update 0 / 50 Inquiries progress counter
+            const totalInquiries = levelsData.length * 5;
+            const progressText = document.getElementById('hub-progress-text');
+            if (progressText) {
+                progressText.textContent = `${GameState.completedQuestions.size} / ${totalInquiries} Inquiries`;
+            }
+
+            // Update QA Unlock All button state
+            const qaBtn = document.getElementById('btn-qa-unlock');
+            const qaIcon = document.getElementById('qa-unlock-icon');
+            const qaLabel = document.getElementById('qa-unlock-label');
+            if (qaBtn && qaIcon && qaLabel) {
+                if (GameState.qaUnlockAll) {
+                    qaBtn.className = 'game-btn bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-400 rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5';
+                    qaIcon.textContent = '✅';
+                    qaLabel.textContent = 'QA Unlocked (All 10)';
+                } else {
+                    qaBtn.className = 'game-btn bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 border-2 border-slate-300 hover:border-amber-300 rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1.5';
+                    qaIcon.textContent = '🔓';
+                    qaLabel.textContent = 'QA Unlock All';
+                }
+            }
+
+            levelsData.forEach((level) => {
+                const isLocked = !GameState.qaUnlockAll && level.id > GameState.unlockedLevel;
+                const solvedCount = getLevelSolvedCount(level.id);
+                const isDone = solvedCount === level.questions.length;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `game-btn p-4 sm:p-5 rounded-3xl border-4 border-white text-left flex items-center gap-3.5 sm:gap-4 w-full ${
+                    isLocked
+                        ? 'bg-slate-200 level-locked text-slate-400'
+                        : isDone
+                            ? 'bg-emerald-50/95 hover:bg-emerald-100/90 shadow-md ring-2 ring-emerald-400'
+                            : 'bg-white/95 hover:bg-emerald-50 shadow-md'
+                }`;
+
+                const stageClass = isLocked ? 'bg-slate-300 text-slate-500 border-slate-300' : getStageBadgeColors(level.stage);
+                const scorePill = isLocked
+                    ? ''
+                    : isDone
+                        ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-200 text-emerald-900">5/5 ⭐</span>'
+                        : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">${solvedCount}/5</span>`;
+
+                btn.innerHTML = `
+                    <div class="text-3xl sm:text-4xl shrink-0 drop-shadow-sm">${isLocked ? '🔒' : level.icon}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-0.5 flex-wrap">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider border ${stageClass}">${level.stage}</span>
+                            ${scorePill}
+                        </div>
+                        <div class="font-serif-heading text-base sm:text-xl text-slate-800 truncate pt-0.5">${level.title}</div>
+                        <div class="text-xs sm:text-sm font-bold uppercase tracking-wide ${isLocked ? 'text-slate-400' : 'text-teal-700'}">${isLocked ? 'Complete previous stage' : level.subject}</div>
+                    </div>
+                `;
+
+                if (!isLocked) {
+                    btn.addEventListener('click', () => loadLevel(level));
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        /* =========================================================
+           GERMANE LOAD FEEDBACK BANNER (Diagnostic Clue / Takeaway)
+           ========================================================= */
+        function hideFeedbackBanner() {
+            const banner = document.getElementById('feedback-banner');
+            const actionWrap = document.getElementById('next-action-wrap');
+            if (banner) banner.classList.add('hidden');
+            if (actionWrap) actionWrap.classList.add('hidden');
+        }
+
+        function showFeedbackBanner(type, text, level = null) {
+            const banner = document.getElementById('feedback-banner');
+            const icon = document.getElementById('feedback-icon');
+            const label = document.getElementById('feedback-label');
+            const body = document.getElementById('feedback-text');
+            const actionWrap = document.getElementById('next-action-wrap');
+            const nextBtn = document.getElementById('btn-next-inquiry');
+            if (!banner || !icon || !label || !body) return;
+
+            banner.classList.remove(
+                'hidden',
+                'bg-amber-50', 'border-amber-300', 'text-amber-950',
+                'bg-emerald-50', 'border-emerald-400', 'text-emerald-950'
+            );
+
+            if (type === 'clue') {
+                banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+                icon.textContent = '🧭';
+                label.textContent = 'Diagnostic Field Clue';
+                label.className = 'text-xs font-extrabold uppercase tracking-wider mb-1 text-amber-800';
+                if (actionWrap) actionWrap.classList.add('hidden');
+            } else {
+                banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+                icon.textContent = '✨';
+                label.textContent = 'Schema Takeaway';
+                label.className = 'text-xs font-extrabold uppercase tracking-wider mb-1 text-emerald-800';
+
+                if (actionWrap && nextBtn && level) {
+                    const isLastQ = GameState.currentQuestionIndex >= level.questions.length - 1;
+                    nextBtn.textContent = isLastQ ? 'Complete Level 🏆' : 'Next Inquiry ➡️';
+                    actionWrap.classList.remove('hidden');
+                }
+            }
+
+            body.textContent = text;
+        }
+
+        /* =========================================================
+           LEVEL GAMEPLAY ENGINE (Phase 2)
+           ========================================================= */
+        function renderProgressStars(level, includeCurrentSolved = false) {
+            const progressContainer = document.getElementById('level-progress');
+            progressContainer.innerHTML = '';
+            for (let i = 0; i < level.questions.length; i++) {
+                const isSolved = GameState.completedQuestions.has(`${level.id}-${i}`) || (includeCurrentSolved && i === GameState.currentQuestionIndex);
+                const isCurrent = i === GameState.currentQuestionIndex;
+                const star = document.createElement('span');
+                star.textContent = isSolved ? '⭐' : '☆';
+                star.className = `text-xs sm:text-lg leading-none ${
+                    isSolved
+                        ? 'star-filled text-amber-500'
+                        : isCurrent
+                            ? 'star-filled text-emerald-600 font-bold'
+                            : 'star-empty text-slate-400'
+                }`;
+                progressContainer.appendChild(star);
+            }
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            clearPendingTimeouts();
+            SpeechEngine.stop();
+            hideFeedbackBanner();
+
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.questionSolved = false;
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+
+            // Star progress bar
+            renderProgressStars(level, false);
+
+            // Stage & Inquiry pills
+            const stagePill = document.getElementById('level-stage-pill');
+            stagePill.textContent = `${level.stage} · ${level.subject}`;
+            stagePill.className = `px-3 py-1 rounded-full border-2 text-xs sm:text-sm font-extrabold uppercase tracking-wide shadow-sm ${getStageBadgeColors(level.stage)}`;
+
+            const inquiryPill = document.getElementById('level-inquiry-pill');
+            inquiryPill.textContent = `Inquiry ${GameState.currentQuestionIndex + 1} of ${level.questions.length}`;
+
+            // Prompt, Visual Emblem + Tag Pill, and Wildlife Mascot
+            document.getElementById('level-instruction').textContent = currentQ.instruction;
+            document.getElementById('level-visual-emoji').textContent = currentQ.visualEmoji;
+            document.getElementById('level-visual-tag').textContent = currentQ.visualTag;
+
+            const charEl = document.getElementById('level-character');
+            charEl.innerHTML = document.getElementById(level.characterId).innerHTML;
+            charEl.className = 'z-10 transform scale-95 sm:scale-105 origin-bottom filter drop-shadow-xl animate-float';
+
+            // Shuffled Tactile Pastel Option Cards (A / B / C + Individual Listen Buttons)
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.innerHTML = '';
+
+            const pastelPalettes = [
+                {
+                    card: 'bg-emerald-100/95 border-emerald-300 text-emerald-950 hover:bg-emerald-200/80',
+                    badge: 'bg-emerald-600 text-white',
+                    listen: 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                },
+                {
+                    card: 'bg-teal-100/95 border-teal-300 text-teal-950 hover:bg-teal-200/80',
+                    badge: 'bg-teal-600 text-white',
+                    listen: 'bg-teal-600 hover:bg-teal-500 text-white'
+                },
+                {
+                    card: 'bg-amber-100/95 border-amber-300 text-amber-950 hover:bg-amber-200/80',
+                    badge: 'bg-amber-600 text-white',
+                    listen: 'bg-amber-600 hover:bg-amber-500 text-white'
+                }
+            ];
+            const letters = ['A', 'B', 'C'];
+            const shuffledOptions = shuffleArray(currentQ.options);
+
+            shuffledOptions.forEach((optText, idx) => {
+                const palette = pastelPalettes[idx % pastelPalettes.length];
+                const letter = letters[idx] || String(idx + 1);
+
+                const rowWrap = document.createElement('div');
+                rowWrap.className = `option-card game-btn ${palette.card} rounded-2xl border-4 w-full min-h-[76px] flex items-stretch shadow-md overflow-hidden`;
+
+                // Main selectable answer button with A/B/C badge
+                const answerBtn = document.createElement('button');
+                answerBtn.type = 'button';
+                answerBtn.className = 'option-answer-btn flex-1 text-left font-bold text-sm sm:text-lg py-3.5 pl-3.5 pr-2 sm:py-4 sm:pl-4 sm:pr-3 leading-snug whitespace-normal break-words flex items-center gap-3 cursor-pointer focus:outline-none';
+                answerBtn.innerHTML = `
+                    <span class="${palette.badge} shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center shadow-sm">${letter}</span>
+                    <span class="flex-1 min-w-0">${optText}</span>
+                `;
+                answerBtn.addEventListener('click', () => checkAnswer(optText, level, rowWrap));
+
+                // Individual Listen Button (always active for review, never submits answer)
+                const listenBtn = document.createElement('button');
+                listenBtn.type = 'button';
+                listenBtn.className = `option-listen-btn ${palette.listen} shrink-0 w-11 sm:w-13 w-12 sm:w-14 m-2 rounded-xl flex items-center justify-center text-lg sm:text-xl shadow-sm transition-transform active:scale-95 focus:outline-none`;
+                listenBtn.classList.remove('sm:w-13'); // Ensure only standard Tailwind classes
+                listenBtn.setAttribute('aria-label', `Listen to Option ${letter}`);
+                listenBtn.title = `Listen to Option ${letter}`;
+                listenBtn.textContent = '🔊';
+                listenBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    SoundManager.playClick();
+                    SpeechEngine.speak(`Option ${letter}: ${optText}`, rowWrap);
+                });
+
+                rowWrap.appendChild(answerBtn);
+                rowWrap.appendChild(listenBtn);
+                optionsContainer.appendChild(rowWrap);
+            });
+
+            document.getElementById('level-playarea').scrollTop = 0;
+        }
+
+        function checkAnswer(selected, level, cardElement) {
+            if (GameState.questionSolved) return;
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allCards = document.getElementById('level-options').querySelectorAll('.option-card');
+
+            if (selected === currentQ.correctAnswer) {
+                GameState.questionSolved = true;
+                GameState.completedQuestions.add(`${level.id}-${GameState.currentQuestionIndex}`);
+                SoundManager.playSuccess();
+
+                // Disable answer submission buttons on unchosen cards (keep listen buttons usable for review!)
+                allCards.forEach((c) => {
+                    const ansBtn = c.querySelector('.option-answer-btn');
+                    if (ansBtn) ansBtn.disabled = true;
+                    if (c !== cardElement) {
+                        c.classList.add('opacity-50');
+                    }
+                });
+
+                cardElement.className = 'option-card game-btn bg-emerald-400 border-emerald-600 text-slate-950 rounded-2xl border-4 w-full min-h-[76px] flex items-stretch shadow-xl scale-[1.01] transition-transform duration-300 z-10 overflow-hidden';
+
+                const rect = cardElement.getBoundingClientRect();
+                burstEcoConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float', 'error-shake');
+                charEl.classList.add('animate-celebrate');
+
+                renderProgressStars(level, true);
+                showFeedbackBanner('takeaway', currentQ.successMsg, level);
+                SpeechEngine.speak(currentQ.successMsg, document.getElementById('feedback-banner'));
+            } else {
+                // Diagnostic Field Clue on Misconception (options remain selectable)
+                SoundManager.playError();
+
+                const originalClass = cardElement.className;
+                cardElement.className = 'option-card game-btn bg-rose-500 border-rose-700 text-white rounded-2xl border-4 w-full min-h-[76px] flex items-stretch shadow-md overflow-hidden error-shake';
+                scheduleTimeout(() => {
+                    if (!GameState.questionSolved) cardElement.className = originalClass;
+                }, 650);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                scheduleTimeout(() => {
+                    if (!GameState.questionSolved) {
+                        charEl.classList.remove('error-shake');
+                        charEl.classList.add('animate-float');
+                    }
+                }, 450);
+
+                showFeedbackBanner('clue', currentQ.hint);
+                SpeechEngine.speak(currentQ.hint, document.getElementById('feedback-banner'));
+            }
+        }
+
+        function handleAdvanceInquiry() {
+            const level = GameState.currentLevelObj;
+            if (!level || !GameState.questionSolved) return;
+
+            SpeechEngine.stop();
+
+            if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                GameState.currentQuestionIndex++;
+                loadLevel(level, true);
+            } else {
+                // Level complete: unlock next level if sequential
+                if (GameState.unlockedLevel === level.id && level.id < levelsData.length) {
+                    GameState.unlockedLevel++;
+                }
+
+                if (level.id === levelsData.length) {
+                    const modal = document.getElementById('modal-finale');
+                    modal.classList.remove('hidden');
+                    scheduleTimeout(() => document.getElementById('finale-box').classList.remove('scale-90'), 20);
+                    SpeechEngine.speak("Tino pai rawa atu! You completed all 50 inquiries in Kākāpō's Advanced Biotechnology Journey!");
+                } else {
+                    const modal = document.getElementById('modal-success');
+                    document.getElementById('success-title').textContent = `Ka pai! Level ${level.id} Complete!`;
+                    document.getElementById('success-msg').textContent = level.levelSummary;
+                    modal.classList.remove('hidden');
+                    scheduleTimeout(() => document.getElementById('success-box').classList.remove('scale-90'), 20);
+                    SpeechEngine.speak(`Ka pai! Level ${level.id} complete. ${level.levelSummary}`);
+                }
+            }
+        }
+
+        function returnToHub() {
+            clearPendingTimeouts();
+            SpeechEngine.stop();
+            GameState.currentScreen = 'hub';
+            GameState.questionSolved = false;
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            renderHub();
+        }
+
+        function closeEducatorModal() {
+            document.getElementById('educator-box').classList.add('scale-90');
+            setTimeout(() => document.getElementById('modal-educator').classList.add('hidden'), 180);
+        }
+
+        /* =========================================================
+           INITIALIZATION & SINGLE-BOUND EVENT LISTENERS
+           ========================================================= */
+        window.onload = () => {
+            // Mount Flagship Kākāpō SVG on Hub & Finale
+            const kakapoTemplate = document.getElementById('svg-kakapo').innerHTML;
+            document.getElementById('hub-mascot').innerHTML = kakapoTemplate;
+            document.getElementById('finale-mascot').innerHTML = kakapoTemplate;
+
+            // Initialize Single-Voice Speech Engine
+            SpeechEngine.init();
+
+            // Hub Return / Back Button
+            document.getElementById('btn-back').addEventListener('click', returnToHub);
+
+            // QA Unlock All Toggle
+            document.getElementById('btn-qa-unlock').addEventListener('click', () => {
+                GameState.qaUnlockAll = !GameState.qaUnlockAll;
+                renderHub();
+            });
+
+            // Hub Speed Toggle (synced across Hub, Level & Educator Notes)
+            document.getElementById('btn-hub-speed').addEventListener('click', () => {
+                SpeechEngine.cyclePace();
+            });
+
+            // Level Inline Speed Toggle
+            document.getElementById('btn-level-speed').addEventListener('click', (e) => {
+                e.stopPropagation();
+                SoundManager.playClick();
+                SpeechEngine.cyclePace();
+            });
+
+            // Explicit Next Inquiry / Complete Level Button
+            document.getElementById('btn-next-inquiry').addEventListener('click', handleAdvanceInquiry);
+
+            // Level Success Modal: Next Level & Journey Map
+            document.getElementById('btn-next-level').addEventListener('click', () => {
+                const nextLevelId = (GameState.currentLevelObj ? GameState.currentLevelObj.id : 1) + 1;
+                const nextLevel = levelsData.find((l) => l.id === nextLevelId);
+                document.getElementById('success-box').classList.add('scale-90');
+                setTimeout(() => {
+                    document.getElementById('modal-success').classList.add('hidden');
+                    if (nextLevel) loadLevel(nextLevel, false);
+                    else returnToHub();
+                }, 180);
+            });
+
+            document.getElementById('btn-success-map').addEventListener('click', () => {
+                document.getElementById('success-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-success').classList.add('hidden'), 180);
+                returnToHub();
+            });
+
+            // Finale Modal: Explore Map Again (Preserves Progress) & Reset Progress for New Learner
+            document.getElementById('btn-explore-again').addEventListener('click', () => {
+                document.getElementById('finale-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-finale').classList.add('hidden'), 180);
+                returnToHub();
+            });
+
+            document.getElementById('btn-reset-progress').addEventListener('click', () => {
+                GameState.unlockedLevel = 1;
+                GameState.qaUnlockAll = false;
+                GameState.completedQuestions.clear();
+                document.getElementById('finale-box').classList.add('scale-90');
+                setTimeout(() => document.getElementById('modal-finale').classList.add('hidden'), 180);
+                returnToHub();
+            });
+
+            // Global Top-Right Listen Button
+            document.getElementById('btn-speech').addEventListener('click', () => {
+                if (GameState.currentScreen === 'hub') {
+                    SpeechEngine.speak(
+                        "Kia ora, Junior Kaitiaki! Welcome to Kākāpō's Advanced Biotechnology Journey. Investigate real-world bioengineering challenges across Aotearoa."
+                    );
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.speak(q.instruction, document.getElementById('instruction-box'));
+                }
+            });
+
+            // Single Click + Keyboard (Enter/Space) Listener on Speech Bubble Prompt
+            const instructionBox = document.getElementById('instruction-box');
+            const speakCurrentPrompt = () => {
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    SoundManager.playClick();
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.speak(q.instruction, instructionBox);
+                }
+            };
+            instructionBox.addEventListener('click', speakCurrentPrompt);
+            instructionBox.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    speakCurrentPrompt();
+                }
+            });
+
+            // Educator Notes Modal Open / Close (Both X and Return to Journey)
+            document.getElementById('btn-educator').addEventListener('click', () => {
+                document.getElementById('modal-educator').classList.remove('hidden');
+                setTimeout(() => document.getElementById('educator-box').classList.remove('scale-90'), 15);
+            });
+            document.getElementById('btn-close-educator').addEventListener('click', closeEducatorModal);
+            document.getElementById('btn-close-educator-x').addEventListener('click', closeEducatorModal);
+
+            // Educator Voice Studio Controls
+            document.getElementById('voice-selector').addEventListener('change', (e) => {
+                SpeechEngine.setVoiceByURI(e.target.value);
+            });
+
+            document.getElementById('educator-pace-group').addEventListener('click', (e) => {
+                const btn = e.target.closest('.pace-choice');
+                if (btn && btn.dataset.pace) {
+                    SoundManager.playClick();
+                    SpeechEngine.setPace(btn.dataset.pace);
+                }
+            });
+
+            document.getElementById('btn-test-voice').addEventListener('click', () => {
+                SpeechEngine.speak(
+                    "Kia ora, Junior Kaitiaki! Welcome to Kākāpō's Advanced Biotechnology Journey across Aotearoa."
+                );
+            });
+
+            // Ambient Music Toggle
+            document.getElementById('btn-music').addEventListener('click', () => {
+                SoundManager.toggleMusic();
+            });
+
+            // Independent Tactile SFX across Game Buttons
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (btn && btn.id !== 'btn-music' && !btn.classList.contains('option-card')) {
+                    SoundManager.playClick();
+                }
+            });
+
+            // Initial Render
+            renderHub();
+        };
+    </script>
+</body>
+</html>
